@@ -17,7 +17,7 @@ the 🏁 goal cell within 180 s without touching a wall.
   odometry (`odometry`).
 - 80 wall blocks. A maze moves blocks from their parking spot (off to the side, x = 10 m) onto
   its wall cells.
-- A green pad and a flag on the goal cell.
+- A flag on the goal cell.
 - An overhead camera (`scene-cam`).
 
 ## Run it

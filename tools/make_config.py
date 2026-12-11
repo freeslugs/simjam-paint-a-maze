@@ -38,11 +38,9 @@ for i in range(args.pool):
         "position": [PARK_X + (i % 9) * 0.8, (i // 9) * 0.8 - 3.5, WALL_H / 2],
         "mass": 500.0, "color": ROCK, "texture": ROCK_URL,
     })
-# The goal marker: a flat green pad on the goal cell and the flag standing in its middle.
+# The goal marker: the flag standing in the middle of the goal cell.
 # Parked off the field until a maze places them.
 props += [
-    {"name": "goal_pad", "type": "cube", "size": CELL, "scale": [0.9, 0.9, 0.01],
-     "position": [PARK_X - 2, 0, 0.0025], "mass": 5.0, "color": [0.15, 0.75, 0.3]},
     {"name": "goal_flag", "type": "mesh", "mesh": FLAG_URL, "threshold": 0.1,
      "position": [PARK_X - 2, 1.5, 0.006], "mass": 3.0, "color": [0.9, 0.15, 0.15]},
 ]
