@@ -1,23 +1,24 @@
-# Paint a Maze
+# Paint Amaze
 
-Paint a maze in your browser, press **Run**, and watch a simulated Viam Rover find the goal with
-its LIDAR. The rover starts knowing only where the goal is: it scans, builds a map of the cells
-it has seen, plans with A*, drives, and re-plans as it discovers walls. A passing run reaches
-the 🏁 goal cell within 180 s without touching a wall.
+Paint a field of Martian rocks in your browser, press **Launch**, and watch a simulated Viam Rover
+find the flag with its LIDAR. The rover starts knowing only where the flag is: it scans, builds a
+map of the cells it has seen, plans with A*, drives, and re-plans as it discovers rocks. A passing
+run reaches the flag within 180 s without touching a rock or knocking the flag over.
 
 - Simulator: MuJoCo on a laptop (`viam-labs:mujoco-sim`)
 - Module: `hackathons:paint-a-maze` ([registry](https://app.viam.com/module/hackathons/paint-a-maze))
-- Team: Gilad and Rienzi
-- Video: TODO
+- Team: Project Integer Overflow NaaN (Gilad and Rienzi)
 
 ## What's in the scene
 
+A patch of Mars: rust sand, red rock and a dusty orange sky.
+
 - A 9 x 9 grid of 0.5 m cells inside a perimeter wall: 4.5 m square.
-- A Viam Rover (`rover`) in the centre cell, facing north, with a 2D LIDAR (`lidar`) and wheel
-  odometry (`odometry`).
-- 80 wall blocks. A maze moves blocks from their parking spot (off to the side, x = 10 m) onto
-  its wall cells.
-- A flag on the goal cell.
+- A Viam Rover (`rover`) in the centre cell (the landing site), facing north, with a 2D LIDAR
+  (`lidar`) and wheel odometry (`odometry`).
+- 80 rocks, six shapes of boulder. A maze moves rocks from their parking spot (off to the side,
+  x = 10 m) onto its wall cells. Each fills its cell up to the LIDAR's height.
+- A flag on a weighted base, standing in the middle of the goal cell.
 - An overhead camera (`scene-cam`).
 
 ## Run it
@@ -40,7 +41,7 @@ You need a Viam account, and an Apple Silicon Mac or a Linux x86_64 computer.
 4. Open the **LOGS** tab and wait for the first start:
    - The MuJoCo module downloads (about 250 MB) and installs its Python packages. This takes
      2 to 5 minutes the first time.
-   - The flag's mesh loads from this repo and is decomposed in about a second: look for
+   - The flag, rock meshes and Mars textures load from this repo. Look for
      `prop goal_flag: decomposed`.
    - Ready when you see `maze page: http://localhost:8765` and no new errors.
 
@@ -75,30 +76,39 @@ of the cell it is driving to.
 
 ### How `run` decides pass or fail
 
-It **passes** only if all three of these hold:
-- the rover reaches the goal cell,
-- it never touches a wall (a move that bumps one stalls, and that counts as a hit),
+It **passes** only if all four of these hold:
+- the rover reaches the goal cell (it pulls up just in front of the flag),
+- it never touches a rock (a move that bumps one stalls, and that counts as a hit),
+- the flag is still standing (leaning less than 15°),
 - it finishes within `time_limit_s` (180 s by default).
 
 `metrics` reports `solve_time_s`, `cells_driven`, `shortest_route_cells`, `route_efficiency`
-(the shortest route divided by the cells it drove), `wall_hits` and `lidar_scans`.
+(the shortest route divided by the cells it drove), `wall_hits`, `lidar_scans` and
+`flag_tilt_deg`.
 
 **To see it fail:** paint a maze with no route to the goal, or set `"time_limit_s": 20` in the
 service's attributes and run a long maze.
 
-## Paint your own maze
+## Mission control: paint your own terrain
 
-The module serves a page at **http://localhost:8765**, on the computer running viam-server.
+The module serves a page at **http://localhost:8765**, on the computer running viam-server. It
+follows the mission in three steps:
 
-- **Paint** walls by clicking or dragging. **Erase** removes them. **Goal** moves the 🏁.
-- **🎲 Random maze** makes a new solvable maze and places it in the sim.
-- **🧪 Test mode** places the simplest maze: a straight corridor from the centre to the north edge,
-  with the flag at the end. A run takes about 5 seconds, which makes it a quick check that
-  everything works.
-- **Send to robot** places your drawing in the sim. Nothing in the sim changes until you press
-  it (or Run).
-- **▶ RUN** solves the maze while the page shows the rover, the walls its LIDAR has found (red
-  dots) and its planned route (orange dots). Press it again to stop.
+1. **Shape the terrain.** Drag on the map with **Rock** to paint rocks, **Clear** to remove them,
+   and **Flag** to move the goal. **🎲 Random field** makes a new solvable maze. **🧪 Test
+   corridor** is the simplest run: a straight corridor from the landing site north to the flag
+   (about 5 seconds), a quick check that everything works. **Wipe** removes every rock. Edits stay
+   on the page, marked with a dot, until you press **📡 Transmit terrain to the rover**.
+2. **Choose navigation.** **🔦 Explore** maps rocks with the LIDAR as it drives; **🗺️ Known map**
+   plans with the whole map up front.
+3. **Launch the mission.** **🚀 Launch** transmits any edits and runs. Press **Abort mission** to
+   stop. **Return rover to landing site** resets.
+
+During a run the map follows the rover (it turns and drives with the real one). In explore mode,
+ground the LIDAR hasn't seen stays dark, rocks it has found are outlined, and the planned route
+and tire tracks are drawn. The telemetry panel shows the mission time, distance against the
+shortest route, LIDAR scans, rock hits and heading. A banner reports success or the reason a run
+failed.
 
 Everything the page does is also a DoCommand on `simjam-test`:
 
@@ -121,7 +131,8 @@ All attributes are optional. The defaults match `machine-configs/mujoco.json`.
 | `world`, `base`, `lidar`, `odometry` | `sim-world`, `rover`, `lidar`, `odometry` | The scene's components |
 | `time_limit_s` | `180` | A run slower than this fails |
 | `web_port` | `8765` | The maze page's port, on localhost only |
-| `block_pool` | `80` | How many wall blocks the scene has (`block_00` …) |
+| `block_pool` | `80` | How many rocks the scene has (`block_00` …) |
+| `arm`, `gripper`, `motion` | unset | Optional: see [Fetch the flag](#fetch-the-flag-experimental) |
 
 ## What can go wrong
 
@@ -135,14 +146,26 @@ All attributes are optional. The defaults match `machine-configs/mujoco.json`.
   the config alone while you test.
 - **The first start is slow** while the MuJoCo module installs. Wait for `maze page:` in the logs.
 
+## Fetch the flag (experimental)
+
+`python3 tools/make_config.py --gripper` writes a config
+([`machine-configs/mujoco-gripper.json`](machine-configs/mujoco-gripper.json)) with a Lite6 arm and
+gripper on the rover. There the task becomes: find the flag, pick it up, carry it home along cells
+the rover has seen are free, and plant it at the landing site. A run passes only if the flag ends
+up standing within 0.45 m of the landing site. The flag is light (0.3 kg) in this config, and its
+pole is thicker so the jaws can hold it. Grasping is still being tuned; see [TEAM.md](TEAM.md).
+The judged config above doesn't include the arm.
+
 ## Assets
 
 | Asset | Source | License |
 | --- | --- | --- |
-| `assets/flag_goal_base.stl`, the goal flag on its base | "Flag pole with generic flag" by [Innerscene](https://www.innerscene.com/tools/library/3d-parts/flag-pole-with-generic-flag-030eb8a0), scaled to 0.8 m and decimated | CC0 1.0 |
-| Viam Rover, floor texture | Bundled with `viam-labs:mujoco-sim` | See that module |
+| `assets/flag_goal_base.stl`, the goal flag on its base | "Flag pole with generic flag" by [Innerscene](https://www.innerscene.com/tools/library/3d-parts/flag-pole-with-generic-flag-030eb8a0), scaled to 0.8 m and decimated, on a disc we added | CC0 1.0 |
+| `assets/mars_sand.jpg`, `assets/mars_rock.jpg` | ambientCG [Ground054](https://ambientcg.com/view?id=Ground054) and [Rock030](https://ambientcg.com/view?id=Rock030), shrunk and tinted rust | CC0 1.0 |
+| `assets/boulder_*.stl`, the rocks | Generated by `tools/make_rocks.py` | CC0 1.0 |
+| Viam Rover, Lite6 arm | Bundled with `viam-labs:mujoco-sim` | See that module |
 
-The scene loads the flag from this repo's raw GitHub URL. Everything else is generated.
+The scene loads these from this repo's raw GitHub URLs. Details in [assets/README.md](assets/README.md).
 
 ## Develop
 
@@ -150,15 +173,18 @@ The scene loads the flag from this repo's raw GitHub URL. Everything else is gen
 | --- | --- |
 | Run the module from this folder on your machine, and restart it after code changes | `./setup.sh`, then `tools/push_local.sh <part id>` |
 | Regenerate the machine configs | `python3 tools/make_config.py --module registry` |
-| Test the maze generator and A* (no robot needed) | `venv/bin/python tests/test_maze.py` |
+| Preview a change to the page against the running module, without a release | `python3 tools/preview_page.py`, then open http://localhost:8766 |
+| Test the maze generator, A* and the carry geometry (no robot needed) | `venv/bin/python tests/test_maze.py` |
 | Publish a version | `viam module build start --version 0.0.N --from-source --wait` |
 
 Code map:
 
 - `src/models/simjam_test.py`: the service (reset, run, status, maze commands)
 - `src/models/rover.py`: driving, LIDAR scans, the explore and known solvers
+- `src/models/carry.py`: picking the flag up and putting it down with the arm (experimental)
 - `src/models/maze.py`: the grid, A* and random mazes
-- `src/models/web.py` and `src/web/index.html`: the maze page
+- `src/models/web.py` and `src/web/index.html`: the mission control page
+- `tools/make_config.py`: writes the machine configs; `tools/make_rocks.py`: the rock meshes
 
 See [TEAM.md](TEAM.md) for how the team splits the work.
 
