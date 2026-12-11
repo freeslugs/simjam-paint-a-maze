@@ -64,7 +64,9 @@ class SimJamTest(Generic, EasyResource):
         resource.last_result = None
         resource.maze = None
         resource.mode = "explore"
+        resource.flag_pose = None
         resource.reconfigure(config, dependencies)
+        resource.pin_task = asyncio.ensure_future(resource._pin_flag())
         return resource
 
     @classmethod
@@ -93,7 +95,24 @@ class SimJamTest(Generic, EasyResource):
         elif self.web.port != self.web_port:
             asyncio.ensure_future(self.web.restart(self.web_port))
 
+    async def _pin_flag(self):
+        """The flag mesh is top-heavy on a narrow foot and topples within a second. Set it back
+        upright (which also zeroes its velocity) ten times a second so it stays standing."""
+        while True:
+            await asyncio.sleep(0.1)
+            if self.flag_pose is None:
+                continue
+            try:
+                await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag",
+                                             "position": self.flag_pose[0], "orientation_wxyz": self.flag_pose[1]})
+            except Exception as e:
+                if "unknown prop" in str(e):
+                    self.flag_pose = None  # this scene has no flag
+                await asyncio.sleep(1)
+
     async def close(self):
+        if getattr(self, "pin_task", None):
+            self.pin_task.cancel()
         if self.web is not None:
             await self.web.stop()
 
@@ -132,6 +151,8 @@ class SimJamTest(Generic, EasyResource):
         # The flag flies to the mesh's +x; turned 180 degrees it flies back over the goal cell.
         for prop, pos, quat in (("goal_pad", [gx, gy, 0.0025], [1, 0, 0, 0]),
                                 ("goal_flag", [px, py, 0.001], [0, 0, 0, 1])):
+            if prop == "goal_flag":
+                self.flag_pose = (pos, quat)
             try:
                 await self.world.do_command({"command": "set_prop_pose", "prop": prop, "position": pos,
                                              "orientation_wxyz": quat})

@@ -13,9 +13,9 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent / "src"))
 from models.maze import CELL_M as CELL, GRID, WALL_H_M as WALL_H  # noqa: E402
-PARK_X = 10.0
+PARK_X = 10.0  # where unused blocks wait, off the field
 # CC0 flagpole (assets/README.md), 0.8 m tall, foot at its origin, flag flying to +x.
-FLAG_URL = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal.stl"  # where unused blocks wait, off the field
+FLAG_URL = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal.stl"
 
 p = argparse.ArgumentParser()
 p.add_argument("--pool", type=int, default=GRID * GRID - 1)
