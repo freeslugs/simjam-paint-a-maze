@@ -53,6 +53,7 @@
       </div>
       <div class="tools">
         <button id="random">🎲 Random maze</button>
+        <button id="testmode" title="A straight corridor to the flag: the simplest possible run">🧪 Test mode</button>
         <button id="send">📤 Send to robot</button>
         <button id="reset">↺ Reset</button>
       </div>
@@ -152,7 +153,7 @@ function render() {
   $("#run").textContent = b === "run" ? "■ STOP" : b ? "…" : "▶ RUN";
   $("#run").classList.toggle("stop", b === "run");
   $("#run").disabled = !!b && b !== "run";
-  for (const id of ["#random", "#send", "#reset", "#clear"]) $(id).disabled = !!b;
+  for (const id of ["#random", "#testmode", "#send", "#reset", "#clear"]) $(id).disabled = !!b;
   $("#send").classList.toggle("on", dirty);
   document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", server && x.dataset.mode === server.mode));
   const res = server?.last_result;
@@ -182,6 +183,7 @@ document.querySelectorAll("[data-tool]").forEach((b) => b.addEventListener("clic
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => api({ command: "set_mode", mode: b.dataset.mode })));
 $("#clear").onclick = () => { draft.walls.clear(); dirty = true; render(); };
 $("#random").onclick = async () => { dirty = false; await api({ command: "random_maze" }); };
+$("#testmode").onclick = async () => { dirty = false; await api({ command: "test_maze" }); };
 $("#send").onclick = async () => { const r = await api({ command: "set_maze", maze: toMaze(draft) }); if (!r.error) dirty = false; };
 $("#reset").onclick = () => api({ command: "reset" });
 $("#run").onclick = async () => {

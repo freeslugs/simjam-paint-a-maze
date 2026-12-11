@@ -92,6 +92,9 @@ The module serves a page at **http://localhost:8765**, on the computer running v
 
 - **Paint** walls by clicking or dragging. **Erase** removes them. **Goal** moves the 🏁.
 - **🎲 Random maze** makes a new solvable maze and places it in the sim.
+- **🧪 Test mode** places the simplest maze: a straight corridor from the centre to the north edge,
+  with the flag at the end. A run takes about 5 seconds, which makes it a quick check that
+  everything works.
 - **Send to robot** places your drawing in the sim. Nothing in the sim changes until you press
   it (or Run).
 - **▶ RUN** solves the maze while the page shows the rover, the walls its LIDAR has found (red
@@ -104,6 +107,7 @@ Everything the page does is also a DoCommand on `simjam-test`:
 | `{"command": "set_maze", "maze": {"grid": 9, "walls": [[col, row], ...], "goal": [col, row]}}` | Saves the maze and places it. Row 0 is the north edge, col 0 the west edge, and the rover starts at `[4, 4]`. |
 | `{"command": "random_maze"}` | Makes, saves and places a random maze. Add `"seed": 7` for a repeatable one. |
 | `{"command": "default_maze"}` | Goes back to the built-in maze. |
+| `{"command": "test_maze"}` | The simplest maze: a straight corridor north to the goal. |
 | `{"command": "get_maze"}` | Returns the saved maze. |
 | `{"command": "state"}` | Returns the maze, mode, rover position, what the LIDAR has seen, and the last result. |
 | `{"command": "stop"}` | Stops a run in progress. |

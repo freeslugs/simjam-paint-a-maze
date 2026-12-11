@@ -158,5 +158,13 @@ def maze_dict(walls: Iterable[Sequence[int]], goal: Sequence[int]) -> dict:
     return {"grid": GRID, "walls": sorted([list(map(int, w)) for w in walls]), "goal": list(map(int, goal))}
 
 
+def test_maze() -> dict:
+    """The simplest possible run: a straight corridor from the start north to the edge, walled on
+    both sides, with the goal at the end. A few seconds; a smoke test before a real maze."""
+    c, r = START
+    walls = [(c - 1, row) for row in range(0, r + 1)] + [(c + 1, row) for row in range(0, r + 1)]
+    return maze_dict(walls, (c, 0))
+
+
 # The maze `run` uses until someone saves another one: a fixed seed, so every judge sees the same.
 DEFAULT_MAZE = random_maze(seed=2026)

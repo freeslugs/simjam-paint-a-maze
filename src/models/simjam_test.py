@@ -14,6 +14,7 @@ DoCommands (the three Sim Jam ones first):
     {"command": "get_maze"}             -> the saved maze
     {"command": "random_maze", "seed": optional int}   -> make, save and place a random maze
     {"command": "default_maze"}         -> back to the built-in maze
+    {"command": "test_maze"}            -> the simplest maze: a straight corridor north to the goal
     {"command": "set_mode", "mode": "explore" | "known"}
                            -> explore: the rover sees with its LIDAR and knows only the goal (default)
                               known:   the rover is handed the maze and drives the A* route
@@ -278,6 +279,8 @@ class SimJamTest(Generic, EasyResource):
             return await self.set_maze(maze.random_maze(seed=int(seed) if seed is not None else None))
         if cmd == "default_maze":
             return await self.set_maze(maze.DEFAULT_MAZE)
+        if cmd == "test_maze":
+            return await self.set_maze(maze.test_maze())
         if cmd == "set_mode":
             mode = str(command.get("mode"))
             if mode not in ("explore", "known"):
@@ -286,4 +289,4 @@ class SimJamTest(Generic, EasyResource):
             self._save("mode.json", {"mode": mode})
             return {"mode": mode}
         raise ValueError(f"Unknown command {cmd!r}. Use reset, run, status, state, stop, set_maze, get_maze, "
-                         "random_maze, default_maze or set_mode.")
+                         "random_maze, default_maze, test_maze or set_mode.")

@@ -18,7 +18,7 @@ from viam.logging import getLogger
 
 LOGGER = getLogger(__name__)
 
-BACKGROUND = {"run", "reset", "set_maze", "random_maze", "default_maze"}
+BACKGROUND = {"run", "reset", "set_maze", "random_maze", "default_maze", "test_maze"}
 
 
 def _page_path() -> Path:
