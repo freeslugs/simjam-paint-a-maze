@@ -32,9 +32,9 @@ half = GRID * CELL / 2
 props = []
 for i in range(args.pool):
     props.append({
-        # Six rock shapes (tools/make_rocks.py): each fills its cell up to the LIDAR's height,
+        # Six rock shapes (tools/make_rocks.py; renamed when they change, since the sim caches meshes by URL): each fills its cell up to the LIDAR's height,
         # with a lumpy top. Origin 0.15 m above the base, where the module places walls.
-        "name": f"block_{i:02d}", "type": "mesh", "mesh": ASSETS + f"rock_{i % 6}.stl", "threshold": 0.1,
+        "name": f"block_{i:02d}", "type": "mesh", "mesh": ASSETS + f"boulder_{i % 6}.stl", "threshold": 0.1,
         "position": [PARK_X + (i % 9) * 0.8, (i // 9) * 0.8 - 3.5, WALL_H / 2],
         "mass": 500.0, "color": ROCK, "texture": ROCK_URL,
     })

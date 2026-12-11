@@ -47,6 +47,6 @@ for k in range(6):
         parts.append(lump(rng, cx, cy, w, rng.uniform(0.05, 0.2)))
     m = trimesh.boolean.union(parts, engine="manifold")
     m.apply_translation([0, 0, -0.15])
-    m.export(f"{out}/rock_{k}.stl")
+    m.export(f"{out}/boulder_{k}.stl")
     print(k, "top %.2f m" % (m.bounds[1][2] + 0.15), "faces", len(m.faces), "watertight", m.is_watertight,
           "xy", m.bounds[:, :2].round(3).tolist())

@@ -23,7 +23,7 @@
           {
             "name": "block_00",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -41,7 +41,7 @@
           {
             "name": "block_01",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -59,7 +59,7 @@
           {
             "name": "block_02",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -77,7 +77,7 @@
           {
             "name": "block_03",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -95,7 +95,7 @@
           {
             "name": "block_04",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -113,7 +113,7 @@
           {
             "name": "block_05",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -131,7 +131,7 @@
           {
             "name": "block_06",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -149,7 +149,7 @@
           {
             "name": "block_07",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -167,7 +167,7 @@
           {
             "name": "block_08",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -185,7 +185,7 @@
           {
             "name": "block_09",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -203,7 +203,7 @@
           {
             "name": "block_10",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -221,7 +221,7 @@
           {
             "name": "block_11",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -239,7 +239,7 @@
           {
             "name": "block_12",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -257,7 +257,7 @@
           {
             "name": "block_13",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -275,7 +275,7 @@
           {
             "name": "block_14",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -293,7 +293,7 @@
           {
             "name": "block_15",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -311,7 +311,7 @@
           {
             "name": "block_16",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -329,7 +329,7 @@
           {
             "name": "block_17",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -347,7 +347,7 @@
           {
             "name": "block_18",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -365,7 +365,7 @@
           {
             "name": "block_19",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -383,7 +383,7 @@
           {
             "name": "block_20",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -401,7 +401,7 @@
           {
             "name": "block_21",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -419,7 +419,7 @@
           {
             "name": "block_22",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -437,7 +437,7 @@
           {
             "name": "block_23",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -455,7 +455,7 @@
           {
             "name": "block_24",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -473,7 +473,7 @@
           {
             "name": "block_25",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -491,7 +491,7 @@
           {
             "name": "block_26",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -509,7 +509,7 @@
           {
             "name": "block_27",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -527,7 +527,7 @@
           {
             "name": "block_28",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -545,7 +545,7 @@
           {
             "name": "block_29",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -563,7 +563,7 @@
           {
             "name": "block_30",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -581,7 +581,7 @@
           {
             "name": "block_31",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -599,7 +599,7 @@
           {
             "name": "block_32",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -617,7 +617,7 @@
           {
             "name": "block_33",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -635,7 +635,7 @@
           {
             "name": "block_34",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -653,7 +653,7 @@
           {
             "name": "block_35",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -671,7 +671,7 @@
           {
             "name": "block_36",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -689,7 +689,7 @@
           {
             "name": "block_37",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -707,7 +707,7 @@
           {
             "name": "block_38",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -725,7 +725,7 @@
           {
             "name": "block_39",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -743,7 +743,7 @@
           {
             "name": "block_40",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -761,7 +761,7 @@
           {
             "name": "block_41",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -779,7 +779,7 @@
           {
             "name": "block_42",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -797,7 +797,7 @@
           {
             "name": "block_43",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -815,7 +815,7 @@
           {
             "name": "block_44",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -833,7 +833,7 @@
           {
             "name": "block_45",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -851,7 +851,7 @@
           {
             "name": "block_46",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -869,7 +869,7 @@
           {
             "name": "block_47",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -887,7 +887,7 @@
           {
             "name": "block_48",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -905,7 +905,7 @@
           {
             "name": "block_49",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -923,7 +923,7 @@
           {
             "name": "block_50",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -941,7 +941,7 @@
           {
             "name": "block_51",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -959,7 +959,7 @@
           {
             "name": "block_52",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -977,7 +977,7 @@
           {
             "name": "block_53",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -995,7 +995,7 @@
           {
             "name": "block_54",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -1013,7 +1013,7 @@
           {
             "name": "block_55",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -1031,7 +1031,7 @@
           {
             "name": "block_56",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -1049,7 +1049,7 @@
           {
             "name": "block_57",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -1067,7 +1067,7 @@
           {
             "name": "block_58",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -1085,7 +1085,7 @@
           {
             "name": "block_59",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -1103,7 +1103,7 @@
           {
             "name": "block_60",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -1121,7 +1121,7 @@
           {
             "name": "block_61",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -1139,7 +1139,7 @@
           {
             "name": "block_62",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -1157,7 +1157,7 @@
           {
             "name": "block_63",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -1175,7 +1175,7 @@
           {
             "name": "block_64",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -1193,7 +1193,7 @@
           {
             "name": "block_65",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -1211,7 +1211,7 @@
           {
             "name": "block_66",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -1229,7 +1229,7 @@
           {
             "name": "block_67",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -1247,7 +1247,7 @@
           {
             "name": "block_68",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -1265,7 +1265,7 @@
           {
             "name": "block_69",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -1283,7 +1283,7 @@
           {
             "name": "block_70",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
@@ -1301,7 +1301,7 @@
           {
             "name": "block_71",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               16.4,
@@ -1319,7 +1319,7 @@
           {
             "name": "block_72",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               10.0,
@@ -1337,7 +1337,7 @@
           {
             "name": "block_73",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               10.8,
@@ -1355,7 +1355,7 @@
           {
             "name": "block_74",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_2.stl",
             "threshold": 0.1,
             "position": [
               11.6,
@@ -1373,7 +1373,7 @@
           {
             "name": "block_75",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_3.stl",
             "threshold": 0.1,
             "position": [
               12.4,
@@ -1391,7 +1391,7 @@
           {
             "name": "block_76",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_4.stl",
             "threshold": 0.1,
             "position": [
               13.2,
@@ -1409,7 +1409,7 @@
           {
             "name": "block_77",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_5.stl",
             "threshold": 0.1,
             "position": [
               14.0,
@@ -1427,7 +1427,7 @@
           {
             "name": "block_78",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_0.stl",
             "threshold": 0.1,
             "position": [
               14.8,
@@ -1445,7 +1445,7 @@
           {
             "name": "block_79",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/boulder_1.stl",
             "threshold": 0.1,
             "position": [
               15.600000000000001,
