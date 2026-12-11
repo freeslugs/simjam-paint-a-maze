@@ -13,7 +13,9 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent / "src"))
 from models.maze import CELL_M as CELL, GRID, WALL_H_M as WALL_H  # noqa: E402
-PARK_X = 10.0  # where unused blocks wait, off the field
+PARK_X = 10.0
+# CC0 flagpole (assets/README.md), 0.8 m tall, foot at its origin, flag flying to +x.
+FLAG_URL = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal.stl"  # where unused blocks wait, off the field
 
 p = argparse.ArgumentParser()
 p.add_argument("--pool", type=int, default=GRID * GRID - 1)
@@ -29,6 +31,14 @@ for i in range(args.pool):
         "position": [PARK_X + (i % 9) * 0.8, (i // 9) * 0.8 - 3.5, WALL_H / 2],
         "mass": 500.0, "color": [0.25, 0.35, 0.8],
     })
+# The goal marker: a flat green pad on the goal cell and a CC0 flagpole in its
+# north-east corner, clear of the rover's body. Parked off the field until a maze places them.
+props += [
+    {"name": "goal_pad", "type": "cube", "size": CELL, "scale": [0.9, 0.9, 0.01],
+     "position": [PARK_X - 2, 0, 0.0025], "mass": 5.0, "color": [0.15, 0.75, 0.3]},
+    {"name": "goal_flag", "type": "mesh", "mesh": FLAG_URL, "threshold": 0.1,
+     "position": [PARK_X - 2, 1.5, 0.001], "mass": 3.0, "color": [0.9, 0.15, 0.15]},
+]
 
 
 def wall(name, x, y, sx, sy):

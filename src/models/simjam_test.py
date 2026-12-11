@@ -118,7 +118,7 @@ class SimJamTest(Generic, EasyResource):
         return f"{self.block_prefix}{i:02d}"
 
     async def _place_walls(self):
-        walls, _ = maze.parse_maze(self.maze)
+        walls, goal = maze.parse_maze(self.maze)
         if len(walls) > self.pool:
             raise ValueError(f"the maze has {len(walls)} walls; the scene has {self.pool} blocks")
         z = maze.WALL_H_M / 2
@@ -126,6 +126,18 @@ class SimJamTest(Generic, EasyResource):
             x, y = maze.cell_center(cell)
             await self.world.do_command({"command": "set_prop_pose", "prop": self._block(i),
                                          "position": [x, y, z], "orientation_wxyz": [1, 0, 0, 0]})
+        # The goal marker, if the scene has one (older configs don't).
+        gx, gy = maze.cell_center(goal)
+        px, py = maze.pole_xy(goal)
+        # The flag flies to the mesh's +x; turned 180 degrees it flies back over the goal cell.
+        for prop, pos, quat in (("goal_pad", [gx, gy, 0.0025], [1, 0, 0, 0]),
+                                ("goal_flag", [px, py, 0.001], [0, 0, 0, 1])):
+            try:
+                await self.world.do_command({"command": "set_prop_pose", "prop": prop, "position": pos,
+                                             "orientation_wxyz": quat})
+            except Exception as e:
+                if "unknown prop" not in str(e):
+                    raise
 
     async def _reset(self):
         # The world's reset sends the rover back to its spawn (the centre cell, facing north)
@@ -165,6 +177,7 @@ class SimJamTest(Generic, EasyResource):
         if self.mode == "known":
             reached = await solve_known(rover, walls, goal)
         else:
+            rover.ignore_xy = [maze.pole_xy(goal)]
             reached = await solve_explore(rover, goal, start + self.time_limit_s, lambda: self.stop_requested)
         elapsed = time.monotonic() - start
         t = self.telemetry

@@ -21,6 +21,17 @@ START: Cell = (GRID // 2, GRID // 2)
 STEP = {0: (1, 0), 90: (0, -1), 180: (-1, 0), 270: (0, 1)}  # north is row - 1
 
 
+# The goal pole stands this far (x and y, metres) from the goal cell's centre: inside the cell,
+# outside the rover's body (half-diagonal about 0.2 m) wherever it turns.
+POLE_OFFSET_M = 0.21
+POLE_H_M = 0.8
+
+
+def pole_xy(goal: Cell) -> Tuple[float, float]:
+    x, y = cell_center(goal)
+    return x + POLE_OFFSET_M, y + POLE_OFFSET_M
+
+
 def cell_center(cell: Cell) -> Tuple[float, float]:
     """World (x, y) in metres of a cell's centre."""
     c, r = cell

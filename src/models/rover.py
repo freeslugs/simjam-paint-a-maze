@@ -52,6 +52,7 @@ class Rover:
         self.lidar = lidar
         self.odometry = odometry
         self.t = telemetry
+        self.ignore_xy: List[Tuple[float, float]] = []  # things the scan should not call walls (the goal pole)
 
     # ------------------------------------------------------------ where it is
 
@@ -119,6 +120,8 @@ class Rover:
             if rng < 1e-6:
                 continue
             ux, uy = (wx - ox) / rng, (wy - oy) / rng
+            if any(math.hypot(wx - ix, wy - iy) < 0.08 for ix, iy in self.ignore_xy):
+                continue  # the goal pole: not a wall, and the cells past it are unknown
             hit = _hit_cell(wx, wy, ox, oy)
             if hit is not None:
                 walls.add(hit)
@@ -232,6 +235,7 @@ async def solve_explore(rover: Rover, goal: Cell, deadline: float, should_stop: 
             t.message = "stopped"
             return False
         walls, free = await rover.scan()
+        walls.discard(goal)  # the goal is never a wall
         t.known_walls |= walls
         t.known_free |= free
         t.known_free -= t.known_walls
