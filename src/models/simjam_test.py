@@ -48,7 +48,8 @@ from viam.services.motion import Motion
 from viam.utils import ValueTypes, struct_to_dict
 
 from models import maze
-from models.carry import Carrier, CarryError, pole_world_xy, rover_frame_xy
+from models.carry import (GRASP_TOOL, JAW_POLE, JAW_RETRIES, POLE_OFFSET_M, Carrier, CarryError,
+                          pole_world_xy, rover_frame_xy)
 from models.rover import Rover, Telemetry, segments, solve_explore, solve_known
 from models.web import WebServer
 
@@ -258,34 +259,83 @@ class SimJamTest(Generic, EasyResource):
         sx, sy = maze.cell_center(maze.START)
         return math.hypot(pose["position"][0] - sx, pose["position"][1] - sy)
 
+    async def _place_pole(self, rover: Rover, right: float, fwd: float, lift: float = 0.0):
+        """Stand the flag upright with its pole at (right, forward) metres from the rover, the
+        disc ahead of the pole (away from the rover)."""
+        x, y, h = await rover.pose()
+        hr = math.radians(h)
+        fx, fy = math.cos(hr), math.sin(hr)            # rover forward
+        rx, ry = math.sin(hr), -math.cos(hr)           # rover right
+        px, py = x + right * rx + fwd * fx, y + right * ry + fwd * fy
+        # The pole is at the prop's (-0.05, 0); yaw the prop to the rover's heading so it points back.
+        ox, oy = px - POLE_OFFSET_M[0] * fx, py - POLE_OFFSET_M[0] * fy
+        await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag",
+                                     "position": [ox, oy, 0.006 + lift],
+                                     "orientation_wxyz": [math.cos(hr / 2), 0, 0, math.sin(hr / 2)]})
+
+    async def _stand_flag_up(self):
+        """If the flag leans, stand it upright where it is (the plant)."""
+        tilt = await self._flag_tilt_deg()
+        if tilt is None or tilt < 5:
+            return
+        pose = await self._flag_pose()
+        w, x, y, z = pose["orientation_wxyz"]
+        yaw = math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+        px, py = pose["position"][:2]
+        await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag", "position": [px, py, 0.006],
+                                     "orientation_wxyz": [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]})
+
+    async def _grip_flag(self, rover: Rover) -> bool:
+        """Arm to the grasp pose, set the pole between its jaws, close. True if held."""
+        await self.carrier.present()
+        gx, gy, _ = GRASP_TOOL
+        for ex, ey in JAW_RETRIES:
+            await self._place_pole(rover, gx + JAW_POLE[0] + ex, gy + JAW_POLE[1] + ey)
+            await asyncio.sleep(0.4)
+            if await self.carrier.close():
+                return True
+            await self.carrier.gripper.open()
+            await asyncio.sleep(0.4)
+        return False
+
+    async def grip_calibrate(self, dxs, dys) -> dict:
+        """Debug: with the jaws open at GRASP_TOOL, place the pole at GRASP_TOOL + (dx, dy) for
+        every pair and report where the jaws hold it."""
+        rover = Rover(self.base, self.lidar, self.odometry, Telemetry(cell=self.telemetry.cell))
+        await self.carrier.present()
+        gx, gy, _ = GRASP_TOOL
+        held = []
+        for dy in dys:
+            for dx in dxs:
+                await self.carrier.gripper.open()
+                await asyncio.sleep(0.4)
+                await self._place_pole(rover, gx + dx, gy + dy)
+                await asyncio.sleep(0.3)
+                if await self.carrier.close():
+                    held.append([round(dx, 4), round(dy, 4)])
+        await self.carrier.gripper.open()
+        return {"held": held, "pose": list(await rover.pose())}
+
     async def _fetch_flag(self, rover: Rover, walls, goal) -> bool:
-        """The rover is in front of the flag: pick it up, drive back to the start cell by cells it
-        knows are free, and stand the flag down there. True if the flag ended up home."""
+        """The rover is in front of the flag: pick it up, back home along cells it knows are
+        free, and plant the flag there. True if the flag ended up home, standing."""
         t = self.telemetry
         t.message = "picking up the flag"
-        pose = await self._flag_pose()
-        wx, wy = pole_world_xy(pose["position"][:2], pose["orientation_wxyz"])
-
-        async def locate():
-            x, y, heading = await rover.pose()
-            return rover_frame_xy(wx, wy, x, y, heading)
-
-        await self.carrier.grab(locate)
-
+        if not await self._grip_flag(rover):
+            raise CarryError("the jaws didn't close on the pole")
+        await self.carrier.lift()
         back = maze.return_path(goal, walls, None if self.mode == "known" else t.known_free)
         if back is None:
             raise CarryError("no known-free way back to the start")
         t.message = "carrying the flag home"
         t.path = back
         for heading_deg, n in segments(back):
-            if not await rover.drive(heading_deg, n):
+            if not await rover.drive(heading_deg, n, reverse=True):
                 return False
-        # Face back along the way in, so the flag goes down on a cell known to be free.
-        last_step = (back[-1][0] - back[-2][0], back[-1][1] - back[-2][1])
-        came_from = next(h for h, s in maze.STEP.items() if s == (-last_step[0], -last_step[1]))
-        await rover.face(came_from)
-        t.message = "putting the flag down"
-        await self.carrier.release()
+        t.message = "planting the flag"
+        await self.carrier.plant()
+        await asyncio.sleep(0.5)
+        await self._stand_flag_up()
         t.message = ""
         return (await self._flag_home_dist_m() or 99.0) <= HOME_RADIUS_M
 
@@ -354,6 +404,12 @@ class SimJamTest(Generic, EasyResource):
             return {"pose": list(await rover.pose()), "walls": sorted(map(list, walls)), "free": sorted(map(list, free))}
         if self.busy:
             raise ValueError(f"busy ({self.busy}); try again when it finishes")
+        if cmd == "grip_calibrate":  # debug: where do the jaws at GRASP_TOOL hold the pole?
+            if self.carrier is None:
+                raise ValueError("no arm configured")
+            async with self.lock:
+                return await self.grip_calibrate(command.get("dxs", [i * 0.006 - 0.03 for i in range(11)]),
+                                                 command.get("dys", [i * 0.01 - 0.10 for i in range(10)]))
         if cmd == "set_maze":
             return await self.set_maze(dict(command["maze"]))
         if cmd == "get_maze":

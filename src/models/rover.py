@@ -80,21 +80,25 @@ class Rover:
                 return
             await self.base.spin(delta, SPIN_DEG_S if abs(delta) > 5 else 20)  # positive is ccw
 
-    async def drive(self, heading: int, cells: int) -> bool:
+    async def drive(self, heading: int, cells: int, reverse: bool = False) -> bool:
         """Drive `cells` cells along a grid heading, aiming at the exact centre of the cell it
-        ends in from wherever the rover really is. False if the rover hit something."""
+        ends in from wherever the rover really is. False if the rover hit something. With
+        `reverse` it backs along the heading, nose the other way (carrying the flag)."""
         dc, dr = maze.STEP[heading]
         target = (self.t.cell[0] + dc * cells, self.t.cell[1] + dr * cells)
         tx, ty = maze.cell_center(target)
         x, y, _ = await self.pose()
-        await self.face(math.degrees(math.atan2(ty - y, tx - x)))
-        self.t.heading = heading
+        bearing = math.degrees(math.atan2(ty - y, tx - x))
+        await self.face(bearing + 180 if reverse else bearing)
+        self.t.heading = (heading + 180) % 360 if reverse else heading
         x, y, _ = await self.pose()
         dist = math.hypot(tx - x, ty - y)
-        if target == self.goal:
+        if reverse:
+            dist = -dist
+        elif target == self.goal:
             dist = max(0.0, dist - maze.STOP_SHORT_M)  # pull up in front of the flag, don't hit it
         try:
-            await self.base.move_straight(int(dist * 1000), SPEED_MM_S)
+            await self.base.move_straight(int(dist * 1000), SPEED_MM_S if dist >= 0 else SPEED_MM_S // 2)
         except Exception as e:
             if "stall" not in str(e).lower():
                 raise

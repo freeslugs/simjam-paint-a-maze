@@ -36,6 +36,14 @@ APPROACH_M = 0.12       # the jaws start this far short of the pole, along the r
 GRASP_DEPTHS_M = (0.055, 0.075, 0.095, 0.115)
 CARRY_Y = 0.18          # carried this far ahead of the rover's centre (its nose is at about 0.15)
 CARRY_X = 0.0
+
+# Hard-coded pickup. The arm always takes the same pose in front of the rover, the tool point at
+# GRASP_TOOL (rover frame: right, forward, up; metres), and the flag is set exactly where that
+# pose's jaws hold it: its pole at GRASP_TOOL + JAW_POLE. JAW_POLE was measured in the sim with
+# the grip_calibrate command (jaws open at GRASP_TOOL, pole placed on a grid, kept where they hold).
+GRASP_TOOL = (0.0, 0.30, 0.30)
+JAW_POLE = (0.0, -0.01)
+JAW_RETRIES = ((0.0, 0.0), (0.004, 0.0), (-0.004, 0.0), (0.0, 0.006), (0.0, -0.006))
 GRIP_THETA_DEG = 0.0    # roll of the jaws about the approach direction; 90 if they close vertically
 
 # Lite6 folded home pose, degrees: the arm sits low over the rover and out of the LIDAR's way.
@@ -118,6 +126,36 @@ class Carrier:
                 f"in the arm frame, whose origin is {ARM_MOUNT_MM} in the rover frame; jaws {dict(held.meta)})")
         await self._move_tool(pole_right, reach, GRASP_Z + LIFT_M, "lifting the flag")
         await self._move_tool(CARRY_X, CARRY_Y, GRASP_Z + LIFT_M, "the carry pose")
+
+    async def present(self):
+        """Open the jaws and put them at GRASP_TOOL, coming in from behind."""
+        x, y, z = GRASP_TOOL
+        await self.gripper.open()
+        await self._move_tool(x, y - APPROACH_M, z, "behind the grasp pose")
+        await self._move_tool(x, y, z, "the grasp pose")
+
+    async def close(self) -> bool:
+        """Close the jaws; True if they hold something firmly."""
+        await self.gripper.grab()
+        await asyncio.sleep(GRIP_SETTLE_S)
+        held = await self.gripper.is_holding_something()
+        return bool(held.meta.get("firm_grasp"))
+
+    async def lift(self):
+        x, y, z = GRASP_TOOL
+        await self._move_tool(x, y, z + LIFT_M, "lifting the flag")
+
+    async def plant(self):
+        """Lower the flag to the floor, let go, back the open jaws off the pole and fold the arm."""
+        x, y, z = GRASP_TOOL
+        await self._move_tool(x, y, z, "putting the flag down")
+        await self.gripper.open()
+        await asyncio.sleep(GRIP_SETTLE_S)
+        try:
+            await self._move_tool(x, y - APPROACH_M, z, "backing off the pole")
+        except Exception as e:
+            LOGGER.warning(f"couldn't back off the pole: {e}")
+        await self.stow()
 
     async def release(self):
         """Stand the flag on the floor ahead of the rover, let go and fold the arm away."""

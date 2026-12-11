@@ -92,7 +92,7 @@ if args.gripper:
          "attributes": {"world": "sim-world", "asset": "lite6"}},
         {"name": "gripper", "api": "rdk:component:gripper", "model": "viam-labs:mujoco-sim:gripper",
          "frame": {"parent": "arm", "translation": {"x": 0, "y": 0, "z": 81.1}},
-         "attributes": {"world": "sim-world", "mount": "arm"}},
+         "attributes": {"world": "sim-world", "mount": "arm", "grip_force_n": 10}},
     ]
 if args.debug_cams:
     # Close-ups of the test corridor's goal (cell 4,0; the flag at y = 2.0 m) to watch a grasp.

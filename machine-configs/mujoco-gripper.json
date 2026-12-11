@@ -1703,7 +1703,8 @@
       },
       "attributes": {
         "world": "sim-world",
-        "mount": "arm"
+        "mount": "arm",
+        "grip_force_n": 10
       }
     }
   ],
