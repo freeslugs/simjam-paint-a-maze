@@ -48,7 +48,7 @@ from viam.services.motion import Motion
 from viam.utils import ValueTypes, struct_to_dict
 
 from models import maze
-from models.carry import (GRASP_TOOL, JAW_POLE, JAW_RETRIES, POLE_OFFSET_M, Carrier, CarryError,
+from models.carry import (APPROACH_M, CARRY_HIGH, GRIP_SETTLE_S, LIFT_M, GRASP_TOOL, JAW_POLE, JAW_RETRIES, POLE_OFFSET_M, Carrier, CarryError,
                           pole_world_xy, rover_frame_xy)
 from models.rover import Rover, Telemetry, segments, solve_explore, solve_known
 from models.web import WebServer
@@ -267,16 +267,19 @@ class SimJamTest(Generic, EasyResource):
         fx, fy = math.cos(hr), math.sin(hr)            # rover forward
         rx, ry = math.sin(hr), -math.cos(hr)           # rover right
         px, py = x + right * rx + fwd * fx, y + right * ry + fwd * fy
-        # The pole is at the prop's (-0.05, 0); yaw the prop to the rover's heading so it points back.
-        ox, oy = px - POLE_OFFSET_M[0] * fx, py - POLE_OFFSET_M[0] * fy
+        # The pole is at the prop's (-0.05, 0), off the heavy disc's centre. Turn the prop so the
+        # disc sits to the rover's right of the pole, along the line between the jaws: held like
+        # that, its weight can't swing the flag round the jaws.
+        yaw = hr - math.pi / 2
+        ox, oy = px - POLE_OFFSET_M[0] * rx, py - POLE_OFFSET_M[0] * ry
         await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag",
                                      "position": [ox, oy, 0.006 + lift],
-                                     "orientation_wxyz": [math.cos(hr / 2), 0, 0, math.sin(hr / 2)]})
+                                     "orientation_wxyz": [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]})
 
-    async def _stand_flag_up(self):
+    async def _stand_flag_up(self, over_deg: float = 5.0):
         """If the flag leans, stand it upright where it is (the plant)."""
         tilt = await self._flag_tilt_deg()
-        if tilt is None or tilt < 5:
+        if tilt is None or tilt < over_deg:
             return
         pose = await self._flag_pose()
         w, x, y, z = pose["orientation_wxyz"]
@@ -284,6 +287,39 @@ class SimJamTest(Generic, EasyResource):
         px, py = pose["position"][:2]
         await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag", "position": [px, py, 0.006],
                                      "orientation_wxyz": [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]})
+
+    async def _plant(self, rover: Rover):
+        """Lower the flag onto the floor, let go, back the jaws off and fold the arm, logging the
+        flag's lean after each step."""
+        c = self.carrier
+        x, y, z = GRASP_TOOL
+        async def lean(step):
+            LOGGER.info(f"plant: {step}: flag leans {await self._flag_tilt_deg():.1f} deg")
+        _, _, high = CARRY_HIGH[0]
+        try:
+            await c._move_tool(x, y, high, "out over the spot")  # out first, then straight down
+        except Exception as e:
+            LOGGER.warning(f"couldn't move out at carry height: {e}")
+        await lean("out over the spot")
+        await c._move_tool(x, y, z + LIFT_M, "lowering the flag")
+        await lean("lowered to 6 cm")
+        await c._move_tool(x, y, z + 0.005, "putting the flag down")
+        await asyncio.sleep(0.5)
+        await lean("on the floor")
+        await c.gripper.open()
+        await asyncio.sleep(0.3)
+        await self._stand_flag_up(over_deg=2.0)  # settle it upright before the jaws pull away
+        await asyncio.sleep(GRIP_SETTLE_S)
+        await lean("jaws open")
+        try:
+            await c._move_tool(x, y - APPROACH_M, z, "backing off the pole")
+        except Exception as e:
+            LOGGER.warning(f"couldn't back off the pole: {e}")
+        await asyncio.sleep(0.5)
+        await lean("backed off")
+        await c.stow()
+        await asyncio.sleep(1.0)
+        await lean("arm folded")
 
     async def _grip_flag(self, rover: Rover) -> bool:
         """Arm to the grasp pose, set the pole between its jaws, close. True if held."""
@@ -323,7 +359,12 @@ class SimJamTest(Generic, EasyResource):
         t.message = "picking up the flag"
         if not await self._grip_flag(rover):
             raise CarryError("the jaws didn't close on the pole")
+        LOGGER.info(f"carry: gripped: flag leans {await self._flag_tilt_deg():.1f} deg")
+        x, y, z = GRASP_TOOL
+        await self.carrier._move_tool(x, y, z + LIFT_M, "lifting the flag")
+        LOGGER.info(f"carry: lifted 6 cm: flag leans {await self._flag_tilt_deg():.1f} deg")
         await self.carrier.lift()
+        LOGGER.info(f"carry: up high: flag leans {await self._flag_tilt_deg():.1f} deg")
         rover.carrying = True
         back = maze.return_path(goal, walls, None if self.mode == "known" else t.known_free)
         if back is None:
@@ -333,15 +374,14 @@ class SimJamTest(Generic, EasyResource):
         for heading_deg, n in segments(back):
             if not await rover.drive(heading_deg, n):
                 return False
+            LOGGER.info(f"carry: drove {n} cell(s): flag leans {await self._flag_tilt_deg():.1f} deg")
         # Face back the way it came, so the flag goes down on a cell known to be free.
         last_step = (back[-1][0] - back[-2][0], back[-1][1] - back[-2][1])
         came_from = next(h for h, s in maze.STEP.items() if s == (-last_step[0], -last_step[1]))
         await rover.face(came_from)
         t.message = "planting the flag"
         rover.carrying = False
-        await self.carrier.plant()
-        await asyncio.sleep(0.5)
-        await self._stand_flag_up()
+        await self._plant(rover)
         t.message = ""
         return (await self._flag_home_dist_m() or 99.0) <= HOME_RADIUS_M
 
