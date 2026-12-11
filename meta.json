@@ -3,14 +3,14 @@
   "module_id": "hackathons:paint-a-maze",
   "visibility": "public",
   "url": "https://github.com/freeslugs/simjam-paint-a-maze",
-  "description": "TODO: one sentence on what your simulation does.",
+  "description": "Paint a maze in your browser; a simulated Viam Rover maps it with LIDAR and finds the goal (MuJoCo sim). Sim Jam entry.",
   "markdown_link": "README.md",
   "models": [
     {
       "api": "rdk:service:generic",
       "model": "hackathons:paint-a-maze:simjam-test",
       "markdown_link": "README.md",
-      "short_description": "Resets the scene and runs the task once."
+      "short_description": "Places a painted maze in mujoco-sim and solves it with a LIDAR rover: reset, run, status."
     }
   ],
   "entrypoint": "dist/main",
