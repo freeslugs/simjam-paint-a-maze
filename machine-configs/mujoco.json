@@ -36,10 +36,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_01",
@@ -57,10 +58,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_02",
@@ -78,10 +80,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_03",
@@ -99,10 +102,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_04",
@@ -120,10 +124,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_05",
@@ -141,10 +146,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_06",
@@ -162,10 +168,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_07",
@@ -183,10 +190,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_08",
@@ -204,10 +212,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_09",
@@ -225,10 +234,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_10",
@@ -246,10 +256,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_11",
@@ -267,10 +278,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_12",
@@ -288,10 +300,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_13",
@@ -309,10 +322,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_14",
@@ -330,10 +344,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_15",
@@ -351,10 +366,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_16",
@@ -372,10 +388,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_17",
@@ -393,10 +410,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_18",
@@ -414,10 +432,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_19",
@@ -435,10 +454,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_20",
@@ -456,10 +476,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_21",
@@ -477,10 +498,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_22",
@@ -498,10 +520,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_23",
@@ -519,10 +542,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_24",
@@ -540,10 +564,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_25",
@@ -561,10 +586,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_26",
@@ -582,10 +608,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_27",
@@ -603,10 +630,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_28",
@@ -624,10 +652,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_29",
@@ -645,10 +674,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_30",
@@ -666,10 +696,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_31",
@@ -687,10 +718,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_32",
@@ -708,10 +740,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_33",
@@ -729,10 +762,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_34",
@@ -750,10 +784,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_35",
@@ -771,10 +806,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_36",
@@ -792,10 +828,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_37",
@@ -813,10 +850,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_38",
@@ -834,10 +872,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_39",
@@ -855,10 +894,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_40",
@@ -876,10 +916,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_41",
@@ -897,10 +938,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_42",
@@ -918,10 +960,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_43",
@@ -939,10 +982,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_44",
@@ -960,10 +1004,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_45",
@@ -981,10 +1026,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_46",
@@ -1002,10 +1048,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_47",
@@ -1023,10 +1070,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_48",
@@ -1044,10 +1092,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_49",
@@ -1065,10 +1114,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_50",
@@ -1086,10 +1136,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_51",
@@ -1107,10 +1158,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_52",
@@ -1128,10 +1180,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_53",
@@ -1149,10 +1202,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_54",
@@ -1170,10 +1224,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_55",
@@ -1191,10 +1246,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_56",
@@ -1212,10 +1268,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_57",
@@ -1233,10 +1290,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_58",
@@ -1254,10 +1312,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_59",
@@ -1275,10 +1334,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_60",
@@ -1296,10 +1356,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_61",
@@ -1317,10 +1378,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_62",
@@ -1338,10 +1400,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_63",
@@ -1359,10 +1422,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_64",
@@ -1380,10 +1444,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_65",
@@ -1401,10 +1466,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_66",
@@ -1422,10 +1488,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_67",
@@ -1443,10 +1510,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_68",
@@ -1464,10 +1532,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_69",
@@ -1485,10 +1554,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_70",
@@ -1506,10 +1576,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_71",
@@ -1527,10 +1598,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_72",
@@ -1548,10 +1620,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_73",
@@ -1569,10 +1642,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_74",
@@ -1590,10 +1664,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_75",
@@ -1611,10 +1686,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_76",
@@ -1632,10 +1708,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_77",
@@ -1653,10 +1730,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_78",
@@ -1674,10 +1752,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "block_79",
@@ -1695,10 +1774,11 @@
             ],
             "mass": 500.0,
             "color": [
-              0.25,
-              0.35,
-              0.8
-            ]
+              0.55,
+              0.24,
+              0.13
+            ],
+            "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
           },
           {
             "name": "goal_pad",
@@ -1739,19 +1819,19 @@
             ]
           }
         ],
-        "floor_texture": "textures/concrete.png",
-        "floor_texture_size": 0.5,
+        "floor_texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_sand.jpg",
+        "floor_texture_size": 1.5,
         "lighting": {
           "skybox": [
             [
-              0.55,
-              0.7,
-              0.85
+              0.85,
+              0.62,
+              0.45
             ],
             [
-              0.25,
-              0.25,
-              0.3
+              0.5,
+              0.27,
+              0.17
             ]
           ]
         }
@@ -1778,10 +1858,11 @@
       "attributes": {
         "world": "sim-world",
         "color": [
-          0.6,
-          0.6,
-          0.65
-        ]
+          0.4,
+          0.17,
+          0.09
+        ],
+        "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
       }
     },
     {
@@ -1805,10 +1886,11 @@
       "attributes": {
         "world": "sim-world",
         "color": [
-          0.6,
-          0.6,
-          0.65
-        ]
+          0.4,
+          0.17,
+          0.09
+        ],
+        "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
       }
     },
     {
@@ -1832,10 +1914,11 @@
       "attributes": {
         "world": "sim-world",
         "color": [
-          0.6,
-          0.6,
-          0.65
-        ]
+          0.4,
+          0.17,
+          0.09
+        ],
+        "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
       }
     },
     {
@@ -1859,10 +1942,11 @@
       "attributes": {
         "world": "sim-world",
         "color": [
-          0.6,
-          0.6,
-          0.65
-        ]
+          0.4,
+          0.17,
+          0.09
+        ],
+        "texture": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/mars_rock.jpg"
       }
     },
     {
