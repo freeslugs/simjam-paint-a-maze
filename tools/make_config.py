@@ -28,6 +28,8 @@ p = argparse.ArgumentParser()
 p.add_argument("--pool", type=int, default=GRID * GRID - 1)
 p.add_argument("--gripper", action="store_true",
                help="put a Lite6 arm and gripper on the rover; the task becomes fetch the flag and bring it home")
+p.add_argument("--debug-cams", action="store_true",
+               help="add grip-cam (side) and grip-cam-top: close-ups of the test corridor's goal cell, to watch a grasp")
 p.add_argument("--module", default="local", choices=["local", "registry"])
 p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "machine-configs" / "mujoco.json"))
 args = p.parse_args()
@@ -91,6 +93,16 @@ if args.gripper:
         {"name": "gripper", "api": "rdk:component:gripper", "model": "viam-labs:mujoco-sim:gripper",
          "frame": {"parent": "arm", "translation": {"x": 0, "y": 0, "z": 81.1}},
          "attributes": {"world": "sim-world", "mount": "arm"}},
+    ]
+if args.debug_cams:
+    # Close-ups of the test corridor's goal (cell 4,0; the flag at y = 2.0 m) to watch a grasp.
+    components += [
+        {"name": "grip-cam", "api": "rdk:component:camera", "model": "viam-labs:mujoco-sim:camera",
+         "frame": {"parent": "world", "translation": {"x": 900, "y": 1750, "z": 500}},
+         "attributes": {"world": "sim-world", "target": [0, 1.85, 0.3], "width": 800, "height": 600}},
+        {"name": "grip-cam-top", "api": "rdk:component:camera", "model": "viam-labs:mujoco-sim:camera",
+         "frame": {"parent": "world", "translation": {"x": 0, "y": 1600, "z": 1300}},
+         "attributes": {"world": "sim-world", "target": [0, 1.9, 0.25], "width": 800, "height": 600}},
     ]
 modules = [{"type": "registry", "name": "viam-labs_mujoco-sim", "module_id": "viam-labs:mujoco-sim", "version": "latest"}]
 if args.module == "registry":

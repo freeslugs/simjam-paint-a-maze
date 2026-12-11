@@ -30,6 +30,10 @@ POLE_OFFSET_M = (-0.05, 0.0)
 GRASP_Z = 0.30          # where on the pole the jaws close (the pole spans 0.2 to 0.85 m)
 LIFT_M = 0.06           # how far the disc is raised off the floor while carried
 APPROACH_M = 0.12       # the jaws start this far short of the pole, along the rover's forward
+# How far past the pole's planned position the jaws reach, along the rover's forward, tried in
+# turn until they hold it: the sim's fingertips fall a few centimetres short of the plan (seen on
+# a close-up camera), and the pole should sit between the jaws, not at their tips.
+GRASP_DEPTHS_M = (0.055, 0.075, 0.095, 0.115)
 CARRY_Y = 0.18          # carried this far ahead of the rover's centre (its nose is at about 0.15)
 CARRY_X = 0.0
 GRIP_THETA_DEG = 0.0    # roll of the jaws about the approach direction; 90 if they close vertically
@@ -83,23 +87,36 @@ class Carrier:
     async def stow(self):
         await self.arm.move_to_joint_positions(JointPositions(values=STOW_DEG))
 
-    async def grab(self, pole_right: float, pole_fwd: float):
-        """Reach the pole at (right, forward) from the rover, close the jaws on it, and lift it
-        to the carry pose. Raises CarryError if the jaws didn't close on the pole."""
+    async def grab(self, locate):
+        """Reach the pole, close the jaws on it, and lift it to the carry pose. `locate()` returns
+        the pole's (right, forward) from the rover right now: swinging the arm out twists the rover
+        on its wheels, so the pole is located again before every reach. If the jaws close on
+        nothing, open them and reach a little deeper (GRASP_DEPTHS_M): the sim's fingertips land
+        a few centimetres short of the plan. Raises CarryError if no depth works."""
         await self.gripper.open()
-        await self._move_tool(pole_right, pole_fwd - APPROACH_M, GRASP_Z, "in front of the pole")
-        await self._move_tool(pole_right, pole_fwd, GRASP_Z, "the pole")
-        await self.gripper.grab()
-        await asyncio.sleep(GRIP_SETTLE_S)
-        held = await self.gripper.is_holding_something()
-        if not held.meta.get("firm_grasp"):
-            tool = await self.arm.get_end_position()
+        pole_right, pole_fwd = await locate()
+        await self._move_tool(pole_right, pole_fwd + GRASP_DEPTHS_M[0] - APPROACH_M, GRASP_Z, "in front of the pole")
+        held = None
+        for depth in GRASP_DEPTHS_M:
+            pole_right, pole_fwd = await locate()
+            reach = pole_fwd + depth
+            await self._move_tool(pole_right, reach, GRASP_Z, "the pole")
+            await self.gripper.grab()
+            await asyncio.sleep(GRIP_SETTLE_S)
+            held = await self.gripper.is_holding_something()
+            if held.meta.get("firm_grasp"):
+                LOGGER.info(f"holding the flag, reaching {depth * 100:.1f} cm past the planned pole")
+                break
+            LOGGER.info(f"missed the pole reaching {depth * 100:.1f} cm past it; trying deeper")
             await self.gripper.open()
+            await asyncio.sleep(0.5)
+        else:
+            tool = await self.arm.get_end_position()
             raise CarryError(
-                f"the jaws closed on nothing: the pole wasn't between them (aimed at right {pole_right:.3f}, "
+                f"the jaws closed on nothing at every depth: the pole wasn't between them (aimed at right {pole_right:.3f}, "
                 f"fwd {pole_fwd:.3f}, z {GRASP_Z:.2f} m; tool is at x {tool.x:.0f}, y {tool.y:.0f}, z {tool.z:.0f} mm "
                 f"in the arm frame, whose origin is {ARM_MOUNT_MM} in the rover frame; jaws {dict(held.meta)})")
-        await self._move_tool(pole_right, pole_fwd, GRASP_Z + LIFT_M, "lifting the flag")
+        await self._move_tool(pole_right, reach, GRASP_Z + LIFT_M, "lifting the flag")
         await self._move_tool(CARRY_X, CARRY_Y, GRASP_Z + LIFT_M, "the carry pose")
 
     async def release(self):

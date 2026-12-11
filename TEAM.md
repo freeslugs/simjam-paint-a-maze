@@ -79,3 +79,17 @@ only `src/web/index.html`? Just reload the browser tab.
 ## Tests
 
 `venv/bin/python tests/test_maze.py` covers the maze generator and A*, with no robot needed.
+
+## Gripper: what we found testing it (Dec 11)
+
+Run it with `GRIPPER=1 DEBUG_CAMS=1 tools/push_local.sh <part-id>`, `test_maze`, then `run`. The
+cameras `grip-cam` and `grip-cam-top` show the grasp up close.
+
+- The flag weighs 0.3 kg in the gripper config (the Lite6 lifts about 0.6 kg).
+- Swinging the arm out can twist the rover a few degrees on its wheels, so `grab` re-locates the
+  pole (from odometry) before every reach.
+- Still failing: the jaws end up about 2–3 cm to the left of the pole and a few cm short, so they
+  close on air, and reaching deeper pushes the flag over. Odometry matches the sim's true pose
+  (`rover` DoCommand `get_true_pose`), so the offset is between RDK's arm and gripper model and the
+  sim's. Next: drive the tool to a known point over open ground and compare `grip-cam-top` with the
+  plan, then correct `pole_right`/`pole_fwd` by the measured offset.
