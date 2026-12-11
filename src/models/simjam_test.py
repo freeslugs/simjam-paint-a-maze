@@ -264,6 +264,11 @@ class SimJamTest(Generic, EasyResource):
         t = self.telemetry
         t.message = "picking up the flag"
         async def locate():
+            if os.environ.get("CARRY_RESET_FLAG"):  # debugging: every attempt starts from a fresh flag
+                gx, gy = maze.cell_center(goal)
+                await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag",
+                                             "position": [gx, gy, 0.006], "orientation_wxyz": [1, 0, 0, 0]})
+                await asyncio.sleep(0.5)
             pose = await self._flag_pose()
             wx, wy = pole_world_xy(pose["position"][:2], pose["orientation_wxyz"])
             x, y, heading = await rover.pose()

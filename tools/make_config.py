@@ -48,7 +48,7 @@ for i in range(args.pool):
 # Parked off the field until a maze places them.
 props += [
     {"name": "goal_flag", "type": "mesh", "mesh": FLAG_URL, "threshold": 0.1,
-     "position": [PARK_X - 2, 1.5, 0.006], "mass": 3.0, "color": [0.9, 0.15, 0.15]},
+     "position": [PARK_X - 2, 1.5, 0.006], "mass": 0.5 if args.gripper else 3.0, "color": [0.9, 0.15, 0.15]},
 ]
 
 
@@ -88,7 +88,7 @@ if args.gripper:
          "attributes": {"world": "sim-world", "asset": "lite6"}},
         {"name": "gripper", "api": "rdk:component:gripper", "model": "viam-labs:mujoco-sim:gripper",
          "frame": {"parent": "arm", "translation": {"x": 0, "y": 0, "z": 81.1}},
-         "attributes": {"world": "sim-world", "mount": "arm"}},
+         "attributes": {"world": "sim-world", "mount": "arm", "grip_force_n": 10}},
     ]
 modules = [{"type": "registry", "name": "viam-labs_mujoco-sim", "module_id": "viam-labs:mujoco-sim", "version": "latest"}]
 if args.module == "registry":

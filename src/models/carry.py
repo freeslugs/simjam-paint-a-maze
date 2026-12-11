@@ -38,9 +38,20 @@ CARRY_X = 0.0
 GRIP_THETA_DEG = float(os.environ.get("CARRY_THETA", 0.0))
 # Extra reach past the pole, metres, to correct the gripper's tool point (CARRY_REACH overrides).
 REACH_BIAS_M = float(os.environ.get("CARRY_REACH", 0.0))
-# The (roll, reach) pairs to try, in order. CARRY_TRIES="0:0.02,90:0.02" overrides.
-GRASP_TRIES = [tuple(float(v) for v in t.split(":")) for t in os.environ["CARRY_TRIES"].split(",")] \
-    if os.environ.get("CARRY_TRIES") else [(GRIP_THETA_DEG, REACH_BIAS_M)]
+# The (roll, reach, sideways) triples to try, in order: degrees, then metres, sideways positive
+# to the rover's right. CARRY_TRIES="0:0.06:0,0:0.06:0.006" overrides.
+def _tries():
+    raw = os.environ.get("CARRY_TRIES")
+    if not raw:
+        # Found in the sim: the Lite6's fingertips sit 6 cm short of where the pole must be, and the
+        # pole is about 12 mm to the right of where the rover's odometry puts it. The others are
+        # fallbacks, tried if the first misses.
+        return [(0.0, 0.06, 0.012), (0.0, 0.06, 0.0), (0.0, 0.06, 0.024), (0.0, 0.06, -0.012)]
+    return [tuple((float(v) for v in t.split(":")) if t.count(":") == 2 else (*(float(v) for v in t.split(":")), 0.0))
+            for t in raw.split(",")]
+
+
+GRASP_TRIES = _tries()
 
 # Lite6 folded home pose, degrees: the arm sits low over the rover and out of the LIDAR's way.
 STOW_DEG = [0, 0, 90, 0, 90, 0]
@@ -84,8 +95,10 @@ class Carrier:
         forward."""
         pose = Pose(x=x * 1000, y=y * 1000, z=z * 1000, o_x=0, o_y=1, o_z=0,
                     theta=GRIP_THETA_DEG if theta is None else theta)
-        ok = await self.motion.move(self.gripper.name,
-                                    PoseInFrame(reference_frame=self.frame, pose=pose))
+        try:
+            ok = await self.motion.move(self.gripper.name, PoseInFrame(reference_frame=self.frame, pose=pose))
+        except Exception as e:  # e.g. "zero IK solutions": the pose is out of the arm's reach
+            raise CarryError(f"the arm couldn't move to {what} ({x:.2f}, {y:.2f}, {z:.2f}): {e}") from e
         if not ok:
             raise CarryError(f"the arm couldn't plan a move to {what} ({x:.2f}, {y:.2f}, {z:.2f})")
 
@@ -98,13 +111,14 @@ class Carrier:
         for every attempt, since a missed grasp can nudge the flag. Tries each (roll, reach) in
         GRASP_TRIES until the jaws hold the pole; raises CarryError if none does."""
         errors = []
-        for theta, reach in GRASP_TRIES:
+        for theta, reach, side in GRASP_TRIES:
             try:
-                await self._try_grab(await locate(), theta, reach)
-                LOGGER.info(f"grasped the pole with roll {theta} and reach {reach}")
-                return (theta, reach)
+                right, fwd = await locate()
+                await self._try_grab((right + side, fwd), theta, reach)
+                LOGGER.info(f"grasped the pole with roll {theta}, reach {reach}, sideways {side}")
+                return (theta, reach, side)
             except CarryError as e:
-                errors.append(f"[roll {theta:.0f}, reach {reach:+.3f}] {e}")
+                errors.append(f"[roll {theta:.0f}, reach {reach:+.3f}, side {side:+.3f}] {e}")
                 await self.gripper.open()
                 await asyncio.sleep(0.5)
         raise CarryError("no grasp worked: " + " | ".join(errors))
@@ -114,11 +128,15 @@ class Carrier:
         await self.gripper.open()
         await self._move_tool(pole_right, pole_fwd - APPROACH_M, GRASP_Z, "in front of the pole", theta)
         await self._move_tool(pole_right, pole_fwd + reach, GRASP_Z, "the pole", theta)
+        before = (await self.gripper.is_holding_something()).meta
+        LOGGER.info(f"jaws just before closing (roll {theta}, reach {reach}): jaw {before.get('jaw')}, "
+                    f"open {before.get('open')}, closed {before.get('closed')}")
         await self.gripper.grab()
         await asyncio.sleep(GRIP_SETTLE_S)
         held = await self.gripper.is_holding_something()
         if not held.meta.get("firm_grasp"):
-            raise CarryError("the jaws closed on nothing")
+            raise CarryError(f"the jaws closed on nothing (they were at {before.get('jaw'):.4f} of "
+                             f"{before.get('open')} open before closing)")
         await self._move_tool(pole_right, pole_fwd + reach, GRASP_Z + LIFT_M, "lifting the flag", theta)
         await self._move_tool(CARRY_X, CARRY_Y + reach, GRASP_Z + LIFT_M, "the carry pose", theta)
 
@@ -127,5 +145,4 @@ class Carrier:
         await self._move_tool(CARRY_X, CARRY_Y, GRASP_Z, "putting the flag down")
         await self.gripper.open()
         await asyncio.sleep(GRIP_SETTLE_S)
-        await self._move_tool(CARRY_X, CARRY_Y - APPROACH_M, GRASP_Z, "backing off the pole")
-        await self.stow()
+        await self.stow()  # a joint move: the folded pose is clear of the pole, and nothing is planned
