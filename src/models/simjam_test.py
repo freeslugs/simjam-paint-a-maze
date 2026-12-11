@@ -324,6 +324,7 @@ class SimJamTest(Generic, EasyResource):
         if not await self._grip_flag(rover):
             raise CarryError("the jaws didn't close on the pole")
         await self.carrier.lift()
+        rover.carrying = True
         back = maze.return_path(goal, walls, None if self.mode == "known" else t.known_free)
         if back is None:
             raise CarryError("no known-free way back to the start")
@@ -337,6 +338,7 @@ class SimJamTest(Generic, EasyResource):
         came_from = next(h for h, s in maze.STEP.items() if s == (-last_step[0], -last_step[1]))
         await rover.face(came_from)
         t.message = "planting the flag"
+        rover.carrying = False
         await self.carrier.plant()
         await asyncio.sleep(0.5)
         await self._stand_flag_up()

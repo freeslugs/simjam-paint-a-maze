@@ -53,6 +53,7 @@ class Rover:
         self.odometry = odometry
         self.t = telemetry
         self.goal: Optional[Cell] = None
+        self.carrying = False  # holding the flag: drive and turn gently
         self.ignore_xy: List[Tuple[float, float, float]] = []  # (x, y, radius): not walls (the goal flag)
         self.min_range_m = 0.0  # ignore LIDAR returns closer than this: the folded arm, if there is one
 
@@ -78,7 +79,8 @@ class Rover:
             delta = (bearing - h + 180) % 360 - 180
             if abs(delta) <= HEADING_TOL_DEG:
                 return
-            await self.base.spin(delta, SPIN_DEG_S if abs(delta) > 5 else 20)  # positive is ccw
+            fast = 25 if self.carrying else SPIN_DEG_S  # slow turns with the flag in the jaws
+            await self.base.spin(delta, fast if abs(delta) > 5 else 20)  # positive is ccw
 
     async def drive(self, heading: int, cells: int, reverse: bool = False) -> bool:
         """Drive `cells` cells along a grid heading, aiming at the exact centre of the cell it
@@ -98,7 +100,8 @@ class Rover:
         elif target == self.goal:
             dist = max(0.0, dist - maze.STOP_SHORT_M)  # pull up in front of the flag, don't hit it
         try:
-            await self.base.move_straight(int(dist * 1000), SPEED_MM_S if dist >= 0 else SPEED_MM_S // 2)
+            speed = SPEED_MM_S // 2 if (self.carrying or dist < 0) else SPEED_MM_S
+            await self.base.move_straight(int(dist * 1000), speed)
         except Exception as e:
             if "stall" not in str(e).lower():
                 raise
