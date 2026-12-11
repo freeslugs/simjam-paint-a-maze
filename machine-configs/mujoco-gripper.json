@@ -1,0 +1,1992 @@
+{
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam-labs_mujoco-sim",
+      "module_id": "viam-labs:mujoco-sim",
+      "version": "latest"
+    },
+    {
+      "type": "registry",
+      "name": "hackathons_paint-a-maze",
+      "module_id": "hackathons:paint-a-maze",
+      "version": "latest"
+    }
+  ],
+  "components": [
+    {
+      "name": "sim-world",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:world",
+      "attributes": {
+        "props": [
+          {
+            "name": "block_00",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_01",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_02",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_03",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_04",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_05",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_06",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_07",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_08",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              -3.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_09",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_10",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_11",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_12",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_13",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_14",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_15",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_16",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_17",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              -2.7,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_18",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_19",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_20",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_21",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_22",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_23",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_24",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_25",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_26",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              -1.9,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_27",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_28",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_29",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_30",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_31",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_32",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_33",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_34",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_35",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              -1.0999999999999996,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_36",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_37",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_38",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_39",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_40",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_41",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_42",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_43",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_44",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              -0.2999999999999998,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_45",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_46",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_47",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_48",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_49",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_50",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_51",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_52",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_53",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              0.5,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_54",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_55",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_56",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_57",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_58",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_59",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_60",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_61",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_62",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              1.3000000000000007,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_63",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_64",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_65",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_66",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_67",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_68",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_69",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_70",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_71",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              16.4,
+              2.1000000000000005,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_72",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.0,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_73",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              10.8,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_74",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              11.6,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_75",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              12.4,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_76",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              13.2,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_77",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.0,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_78",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              14.8,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "block_79",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              1,
+              1,
+              0.6
+            ],
+            "position": [
+              15.600000000000001,
+              2.9000000000000004,
+              0.15
+            ],
+            "mass": 500.0,
+            "color": [
+              0.25,
+              0.35,
+              0.8
+            ]
+          },
+          {
+            "name": "goal_pad",
+            "type": "cube",
+            "size": 0.5,
+            "scale": [
+              0.9,
+              0.9,
+              0.01
+            ],
+            "position": [
+              8.0,
+              0,
+              0.0025
+            ],
+            "mass": 5.0,
+            "color": [
+              0.15,
+              0.75,
+              0.3
+            ]
+          },
+          {
+            "name": "goal_flag",
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal_base.stl",
+            "threshold": 0.1,
+            "position": [
+              8.0,
+              1.5,
+              0.006
+            ],
+            "mass": 3.0,
+            "color": [
+              0.9,
+              0.15,
+              0.15
+            ]
+          }
+        ],
+        "floor_texture": "textures/concrete.png",
+        "floor_texture_size": 0.5,
+        "lighting": {
+          "skybox": [
+            [
+              0.55,
+              0.7,
+              0.85
+            ],
+            [
+              0.25,
+              0.25,
+              0.3
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "wall-n",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": 2275.0,
+          "z": 150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4600.0,
+          "y": 50.0,
+          "z": 300.0
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.6,
+          0.6,
+          0.65
+        ]
+      }
+    },
+    {
+      "name": "wall-s",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": -2275.0,
+          "z": 150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4600.0,
+          "y": 50.0,
+          "z": 300.0
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.6,
+          0.6,
+          0.65
+        ]
+      }
+    },
+    {
+      "name": "wall-e",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2275.0,
+          "y": 0,
+          "z": 150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 50.0,
+          "y": 4500.0,
+          "z": 300.0
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.6,
+          0.6,
+          0.65
+        ]
+      }
+    },
+    {
+      "name": "wall-w",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -2275.0,
+          "y": 0,
+          "z": 150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 50.0,
+          "y": 4500.0,
+          "z": 300.0
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.6,
+          0.6,
+          0.65
+        ]
+      }
+    },
+    {
+      "name": "rover",
+      "api": "rdk:component:base",
+      "model": "viam-labs:mujoco-sim:base",
+      "frame": {
+        "parent": "world"
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "viam_rover"
+      }
+    },
+    {
+      "name": "lidar",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:mujoco-sim:lidar",
+      "frame": {
+        "parent": "rover",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 160
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "range_max_m": 8
+      }
+    },
+    {
+      "name": "odometry",
+      "api": "rdk:component:movement_sensor",
+      "model": "viam-labs:mujoco-sim:movement_sensor",
+      "frame": {
+        "parent": "rover"
+      },
+      "attributes": {
+        "world": "sim-world",
+        "base": "rover"
+      }
+    },
+    {
+      "name": "scene-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:mujoco-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": -2600,
+          "z": 6200
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "name": "arm",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "rover",
+        "translation": {
+          "x": 0,
+          "y": -40,
+          "z": 120
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "lite6"
+      }
+    },
+    {
+      "name": "gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 81.1
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm"
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "world-state",
+      "api": "rdk:service:world_state_store",
+      "model": "viam-labs:mujoco-sim:world_state",
+      "attributes": {
+        "world": "sim-world"
+      }
+    },
+    {
+      "name": "simjam-test",
+      "api": "rdk:service:generic",
+      "model": "hackathons:paint-a-maze:simjam-test",
+      "attributes": {
+        "world": "sim-world",
+        "base": "rover",
+        "lidar": "lidar",
+        "odometry": "odometry",
+        "arm": "arm",
+        "gripper": "gripper",
+        "motion": "builtin",
+        "time_limit_s": 300
+      }
+    }
+  ]
+}

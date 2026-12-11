@@ -19,6 +19,8 @@ FLAG_URL = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main
 
 p = argparse.ArgumentParser()
 p.add_argument("--pool", type=int, default=GRID * GRID - 1)
+p.add_argument("--gripper", action="store_true",
+               help="put a Lite6 arm and gripper on the rover; the task becomes fetch the flag and bring it home")
 p.add_argument("--module", default="local", choices=["local", "registry"])
 p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "machine-configs" / "mujoco.json"))
 args = p.parse_args()
@@ -68,6 +70,17 @@ components = [
      "frame": {"parent": "world", "translation": {"x": 0, "y": -2600, "z": 6200}},
      "attributes": {"world": "sim-world", "target": [0, 0, 0], "width": 1024, "height": 768}},
 ]
+if args.gripper:
+    # A Lite6 (with its own gripper) on the rover's top. The z and y are guesses to tune in the sim:
+    # z is the rover's deck height above the floor, y how far ahead of its centre the arm's base sits.
+    components += [
+        {"name": "arm", "api": "rdk:component:arm", "model": "viam-labs:mujoco-sim:arm",
+         "frame": {"parent": "rover", "translation": {"x": 0, "y": -40, "z": 120}},
+         "attributes": {"world": "sim-world", "asset": "lite6"}},
+        {"name": "gripper", "api": "rdk:component:gripper", "model": "viam-labs:mujoco-sim:gripper",
+         "frame": {"parent": "arm", "translation": {"x": 0, "y": 0, "z": 81.1}},
+         "attributes": {"world": "sim-world", "mount": "arm"}},
+    ]
 modules = [{"type": "registry", "name": "viam-labs_mujoco-sim", "module_id": "viam-labs:mujoco-sim", "version": "latest"}]
 if args.module == "registry":
     modules.append({"type": "registry", "name": "hackathons_paint-a-maze", "module_id": "hackathons:paint-a-maze",
@@ -79,6 +92,10 @@ services = [{"name": "world-state", "api": "rdk:service:world_state_store", "mod
              "attributes": {"world": "sim-world"}},
             {"name": "simjam-test", "api": "rdk:service:generic", "model": "hackathons:paint-a-maze:simjam-test",
              "attributes": {"world": "sim-world", "base": "rover", "lidar": "lidar", "odometry": "odometry"}}]
+if args.gripper:
+    attrs = services[-1]["attributes"]
+    attrs.update({"arm": "arm", "gripper": "gripper", "motion": "builtin", "time_limit_s": 300})
+    # The arm's moves are planned by the machine's default motion service, "builtin".
 cfg = {"modules": modules, "components": components, "services": services}
 Path(args.out).write_text(json.dumps(cfg, indent=2) + "\n")
 print(f"wrote {args.out}: {len(props)} blocks, {len(components)} components")

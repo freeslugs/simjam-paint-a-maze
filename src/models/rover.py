@@ -54,6 +54,7 @@ class Rover:
         self.t = telemetry
         self.goal: Optional[Cell] = None
         self.ignore_xy: List[Tuple[float, float, float]] = []  # (x, y, radius): not walls (the goal flag)
+        self.min_range_m = 0.0  # ignore LIDAR returns closer than this: the folded arm, if there is one
 
     # ------------------------------------------------------------ where it is
 
@@ -121,7 +122,7 @@ class Rover:
         for x, y, _z in pts:
             wx, wy = ox + c * x - s * y, oy + s * x + c * y
             rng = math.hypot(x, y)
-            if rng < 1e-6:
+            if rng < max(1e-6, self.min_range_m):
                 continue
             ux, uy = (wx - ox) / rng, (wy - oy) / rng
             if any(math.hypot(wx - ix, wy - iy) < ir for ix, iy, ir in self.ignore_xy):

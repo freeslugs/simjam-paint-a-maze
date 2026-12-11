@@ -154,6 +154,17 @@ def parse_maze(m: dict) -> Tuple[Set[Cell], Cell]:
     return walls, goal
 
 
+def return_path(goal: Cell, walls: Set[Cell], known_free: Optional[Set[Cell]] = None) -> Optional[List[Cell]]:
+    """The way from the goal back to the start. With `known_free` (an explorer's map), only cells
+    the rover has already seen to be free are used, so a rover carrying the flag never drives
+    into the unknown; without it, `walls` is the whole maze."""
+    if known_free is None:
+        return astar(walls, goal, START)
+    ok = set(known_free) | {goal, START}
+    unseen = [(c, r) for c in range(GRID) for r in range(GRID) if (c, r) not in ok]
+    return astar(walls, goal, START, blocked_extra=unseen)
+
+
 def maze_dict(walls: Iterable[Sequence[int]], goal: Sequence[int]) -> dict:
     return {"grid": GRID, "walls": sorted([list(map(int, w)) for w in walls]), "goal": list(map(int, goal))}
 
