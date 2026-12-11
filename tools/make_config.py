@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Write machine-configs/mujoco.json: the maze field, wall-block pool, rover, LIDAR and cameras.
+
+    python3 tools/make_config.py [--pool N]
+
+The field is GRID x GRID cells of CELL metres, centred on the world origin; the rover spawns in
+the centre cell facing +y. Each wall block is a prop parked off the field until a maze places it.
+"""
+import argparse
+import json
+from pathlib import Path
+
+import sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent / "src"))
+from models.maze import CELL_M as CELL, GRID, WALL_H_M as WALL_H  # noqa: E402
+PARK_X = 10.0  # where unused blocks wait, off the field
+
+p = argparse.ArgumentParser()
+p.add_argument("--pool", type=int, default=GRID * GRID - 1)
+p.add_argument("--module", default="local", choices=["local", "registry"])
+p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "machine-configs" / "mujoco.json"))
+args = p.parse_args()
+
+half = GRID * CELL / 2
+props = []
+for i in range(args.pool):
+    props.append({
+        "name": f"block_{i:02d}", "type": "cube", "size": CELL, "scale": [1, 1, WALL_H / CELL],
+        "position": [PARK_X + (i % 9) * 0.8, (i // 9) * 0.8 - 3.5, WALL_H / 2],
+        "mass": 500.0, "color": [0.25, 0.35, 0.8],
+    })
+
+
+def wall(name, x, y, sx, sy):
+    return {"name": name, "api": "rdk:component:generic", "model": "viam-labs:mujoco-sim:obstacle",
+            "frame": {"parent": "world", "translation": {"x": x * 1000, "y": y * 1000, "z": WALL_H * 500},
+                      "geometry": {"type": "box", "x": sx * 1000, "y": sy * 1000, "z": WALL_H * 1000}},
+            "attributes": {"world": "sim-world", "color": [0.6, 0.6, 0.65]}}
+
+
+t = 0.05
+components = [
+    {"name": "sim-world", "api": "rdk:component:generic", "model": "viam-labs:mujoco-sim:world",
+     "attributes": {"props": props, "floor_texture": "textures/concrete.png", "floor_texture_size": CELL,
+                    "lighting": {"skybox": [[0.55, 0.7, 0.85], [0.25, 0.25, 0.3]]}}},
+    wall("wall-n", 0, half + t / 2, 2 * half + 2 * t, t),
+    wall("wall-s", 0, -half - t / 2, 2 * half + 2 * t, t),
+    wall("wall-e", half + t / 2, 0, t, 2 * half),
+    wall("wall-w", -half - t / 2, 0, t, 2 * half),
+    {"name": "rover", "api": "rdk:component:base", "model": "viam-labs:mujoco-sim:base",
+     "frame": {"parent": "world"}, "attributes": {"world": "sim-world", "asset": "viam_rover"}},
+    {"name": "lidar", "api": "rdk:component:camera", "model": "viam-labs:mujoco-sim:lidar",
+     "frame": {"parent": "rover", "translation": {"x": 0, "y": 0, "z": 160}},
+     "attributes": {"world": "sim-world", "range_max_m": 8}},
+    {"name": "odometry", "api": "rdk:component:movement_sensor", "model": "viam-labs:mujoco-sim:movement_sensor",
+     "frame": {"parent": "rover"}, "attributes": {"world": "sim-world", "base": "rover"}},
+    {"name": "scene-cam", "api": "rdk:component:camera", "model": "viam-labs:mujoco-sim:camera",
+     "frame": {"parent": "world", "translation": {"x": 0, "y": -2600, "z": 6200}},
+     "attributes": {"world": "sim-world", "target": [0, 0, 0], "width": 1024, "height": 768}},
+]
+modules = [{"type": "registry", "name": "viam-labs_mujoco-sim", "module_id": "viam-labs:mujoco-sim", "version": "latest"}]
+if args.module == "registry":
+    modules.append({"type": "registry", "name": "hackathons_paint-a-maze", "module_id": "hackathons:paint-a-maze",
+                    "version": "latest"})
+else:
+    modules.append({"type": "local", "name": "paint-a-maze",
+                    "executable_path": str(Path(__file__).resolve().parent.parent / "run.sh")})
+services = [{"name": "world-state", "api": "rdk:service:world_state_store", "model": "viam-labs:mujoco-sim:world_state",
+             "attributes": {"world": "sim-world"}},
+            {"name": "simjam-test", "api": "rdk:service:generic", "model": "hackathons:paint-a-maze:simjam-test",
+             "attributes": {"world": "sim-world", "base": "rover", "lidar": "lidar", "odometry": "odometry"}}]
+cfg = {"modules": modules, "components": components, "services": services}
+Path(args.out).write_text(json.dumps(cfg, indent=2) + "\n")
+print(f"wrote {args.out}: {len(props)} blocks, {len(components)} components")

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint a Maze</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --ink:#e8eaf0; --dim:#8a90a0; --wall:#3b5bdb; --goal:#2fb344;
+          --start:#f59f00; --path:#f59f00; --known:#e03131; --free:#1f2530; --cell:#252a35; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--ink);
+         display:flex; flex-direction:column; align-items:center; padding:20px; gap:14px; }
+  h1 { margin:0; font-size:26px; letter-spacing:.5px; }
+  .sub { color:var(--dim); margin-top:-8px; }
+  .wrap { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+  #grid { display:grid; gap:3px; background:var(--panel); padding:8px; border-radius:10px;
+          touch-action:none; user-select:none; }
+  .cell { width:52px; height:52px; border-radius:5px; background:var(--cell); position:relative;
+          display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .cell.wall { background:var(--wall); }
+  .cell.goal { background:var(--goal); }
+  .cell.start { outline:3px solid var(--start); outline-offset:-3px; }
+  .cell.seen-free { box-shadow: inset 0 0 0 2px #3a4152; }
+  .cell.seen-wall::after { content:""; position:absolute; inset:14px; border-radius:50%; background:var(--known); opacity:.85; }
+  .cell.path::before { content:""; position:absolute; width:12px; height:12px; border-radius:50%; background:var(--path); }
+  .cell.trail { background-image: radial-gradient(circle, #ffffff22 30%, transparent 32%); }
+  .rover { position:absolute; font-size:30px; transition: transform .2s; z-index:2; }
+  .panel { background:var(--panel); padding:14px; border-radius:10px; width:300px; display:flex; flex-direction:column; gap:10px; }
+  .tools { display:flex; gap:6px; flex-wrap:wrap; }
+  button { font:inherit; color:var(--ink); background:#2a2f3b; border:1px solid #3a4152; border-radius:8px;
+           padding:8px 12px; cursor:pointer; }
+  button.on { background:#3b5bdb; border-color:#5c7cfa; }
+  button:disabled { opacity:.45; cursor:default; }
+  #run { font-size:26px; font-weight:700; padding:18px; background:#2fb344; border-color:#51cf66; }
+  #run.stop { background:#e03131; border-color:#ff6b6b; }
+  #result { padding:10px; border-radius:8px; background:#11141a; min-height:44px; white-space:pre-wrap; }
+  #result.pass { background:#1b3a24; } #result.fail { background:#3a1b1b; }
+  .muted { color:var(--dim); font-size:13px; }
+  .legend span { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin:0 4px 0 10px; }
+</style>
+</head>
+<body>
+  <h1>🧭 Paint a Maze</h1>
+  <div class="sub">Paint walls, drop a goal, and watch the rover find its way with its LIDAR.</div>
+  <div class="wrap">
+    <div id="grid"></div>
+    <div class="panel">
+      <div class="tools">
+        <button data-tool="wall" class="on">🧱 Paint</button>
+        <button data-tool="erase">🧽 Erase</button>
+        <button data-tool="goal">🏁 Goal</button>
+        <button id="clear">Clear</button>
+      </div>
+      <div class="tools">
+        <button id="random">🎲 Random maze</button>
+        <button id="send">📤 Send to robot</button>
+        <button id="reset">↺ Reset</button>
+      </div>
+      <div class="tools">
+        Mode:
+        <button data-mode="explore">🔦 Explore (LIDAR)</button>
+        <button data-mode="known">🗺️ Known map</button>
+      </div>
+      <button id="run">▶ RUN</button>
+      <div id="result">No run yet.</div>
+      <div class="muted" id="status">connecting…</div>
+      <div class="muted legend">
+        <span style="background:var(--wall)"></span>wall
+        <span style="background:var(--known);border-radius:50%"></span>seen by LIDAR
+        <span style="background:var(--path);border-radius:50%"></span>planned route
+      </div>
+      <div class="muted">Unsent edits stay on this page until you press Send. The rover always starts in the centre (🟧).</div>
+    </div>
+  </div>
+<script>
+const $ = (s) => document.querySelector(s);
+let N = 9, START = [4, 4];
+let draft = null;        // {walls:Set("c,r"), goal:[c,r]}
+let dirty = false;
+let tool = "wall";
+let server = null;
+const key = (c, r) => `${c},${r}`;
+
+async function api(cmd) {
+  const res = await fetch("/api/cmd", { method: "POST", body: JSON.stringify(cmd) });
+  const j = await res.json();
+  if (j.error) flash(j.error);
+  return j;
+}
+function flash(msg) { $("#status").textContent = msg; }
+
+function fromServer(m) {
+  return { walls: new Set(m.walls.map(([c, r]) => key(c, r))), goal: m.goal.slice() };
+}
+function toMaze(d) {
+  return { grid: N, walls: [...d.walls].map((k) => k.split(",").map(Number)), goal: d.goal };
+}
+
+function buildGrid() {
+  const g = $("#grid");
+  g.style.gridTemplateColumns = `repeat(${N}, 52px)`;
+  g.innerHTML = "";
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const d = document.createElement("div");
+    d.className = "cell"; d.dataset.c = c; d.dataset.r = r;
+    g.appendChild(d);
+  }
+  let painting = false;
+  const apply = (el) => {
+    if (!el || !el.classList.contains("cell") || busy()) return;
+    const c = +el.dataset.c, r = +el.dataset.r, k = key(c, r);
+    if (c === START[0] && r === START[1]) return;
+    if (tool === "wall") { if (k !== key(...draft.goal)) draft.walls.add(k); }
+    else if (tool === "erase") draft.walls.delete(k);
+    else if (tool === "goal") { draft.walls.delete(k); draft.goal = [c, r]; }
+    dirty = true; render();
+  };
+  g.addEventListener("pointerdown", (e) => { painting = true; apply(e.target); });
+  g.addEventListener("pointermove", (e) => { if (painting && tool !== "goal") apply(document.elementFromPoint(e.clientX, e.clientY)); });
+  window.addEventListener("pointerup", () => (painting = false));
+}
+
+const busy = () => server && server.busy;
+
+function render() {
+  if (!draft) return;
+  const rover = server ? server.rover : null;
+  const seenWall = new Set((rover?.known_walls || []).map(([c, r]) => key(c, r)));
+  const seenFree = new Set((rover?.known_free || []).map(([c, r]) => key(c, r)));
+  const path = new Set((rover?.path || []).map(([c, r]) => key(c, r)));
+  const trail = new Set((rover?.trail || []).map(([c, r]) => key(c, r)));
+  for (const el of $("#grid").children) {
+    const c = +el.dataset.c, r = +el.dataset.r, k = key(c, r);
+    el.className = "cell";
+    if (draft.walls.has(k)) el.classList.add("wall");
+    if (k === key(...draft.goal)) el.classList.add("goal");
+    if (c === START[0] && r === START[1]) el.classList.add("start");
+    if (!dirty) {
+      if (seenWall.has(k)) el.classList.add("seen-wall");
+      if (seenFree.has(k)) el.classList.add("seen-free");
+      if (path.has(k)) el.classList.add("path");
+      if (trail.has(k)) el.classList.add("trail");
+    }
+    el.innerHTML = "";
+    if (rover && !dirty && rover.cell[0] === c && rover.cell[1] === r) {
+      const s = document.createElement("div");
+      s.className = "rover"; s.textContent = "🤖";
+      el.appendChild(s);
+    } else if (k === key(...draft.goal)) el.textContent = "🏁";
+  }
+  const b = busy();
+  $("#run").textContent = b === "run" ? "■ STOP" : b ? "…" : "▶ RUN";
+  $("#run").classList.toggle("stop", b === "run");
+  $("#run").disabled = !!b && b !== "run";
+  for (const id of ["#random", "#send", "#reset", "#clear"]) $(id).disabled = !!b;
+  $("#send").classList.toggle("on", dirty);
+  document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", server && x.dataset.mode === server.mode));
+  const res = server?.last_result;
+  const el = $("#result");
+  el.className = res ? (res.passed ? "pass" : "fail") : "";
+  if (b === "run") el.textContent = `Running… ${rover?.cells_driven ?? 0} cells, ${rover?.scans ?? 0} scans`;
+  else el.textContent = res ? `${res.summary}\n${JSON.stringify(res.metrics)}` : "No run yet.";
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state");
+    server = await r.json();
+    N = server.grid; START = server.start;
+    if (!$("#grid").children.length || $("#grid").children.length !== N * N) buildGrid();
+    if (!draft || (!dirty && server.maze)) draft = fromServer(server.maze);
+    flash(server.error || (server.busy ? `busy: ${server.busy}` : "ready"));
+  } catch (e) { flash("can't reach the module: is viam-server running?"); }
+  render();
+  setTimeout(poll, 300);
+}
+
+document.querySelectorAll("[data-tool]").forEach((b) => b.addEventListener("click", () => {
+  tool = b.dataset.tool;
+  document.querySelectorAll("[data-tool]").forEach((x) => x.classList.toggle("on", x === b));
+}));
+document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => api({ command: "set_mode", mode: b.dataset.mode })));
+$("#clear").onclick = () => { draft.walls.clear(); dirty = true; render(); };
+$("#random").onclick = async () => { dirty = false; await api({ command: "random_maze" }); };
+$("#send").onclick = async () => { const r = await api({ command: "set_maze", maze: toMaze(draft) }); if (!r.error) dirty = false; };
+$("#reset").onclick = () => api({ command: "reset" });
+$("#run").onclick = async () => {
+  if (busy() === "run") return api({ command: "stop" });
+  if (dirty) { const r = await api({ command: "set_maze", maze: toMaze(draft) }); if (r.error) return; dirty = false;
+    await new Promise((ok) => setTimeout(ok, 400)); while (busy()) await new Promise((ok) => setTimeout(ok, 200)); }
+  api({ command: "run" });
+};
+poll();
+</script>
+</body>
+</html>

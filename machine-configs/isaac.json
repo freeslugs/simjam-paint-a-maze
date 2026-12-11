@@ -8,8 +8,8 @@
     },
     {
       "type": "registry",
-      "name": "hackathons_simjam-template",
-      "module_id": "hackathons:simjam-template",
+      "name": "hackathons_paint-a-maze",
+      "module_id": "hackathons:paint-a-maze",
       "version": "latest"
     }
   ],
@@ -25,7 +25,7 @@
     {
       "name": "simjam-test",
       "api": "rdk:service:generic",
-      "model": "hackathons:simjam-template:simjam-test",
+      "model": "hackathons:paint-a-maze:simjam-test",
       "attributes": {
         "world": "sim-world"
       }
