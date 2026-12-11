@@ -11,6 +11,7 @@ Everything you may need to tune after watching it in the sim is in the constants
 
 import asyncio
 import math
+import os
 from typing import Tuple
 
 from viam.components.arm import Arm
@@ -32,7 +33,14 @@ LIFT_M = 0.06           # how far the disc is raised off the floor while carried
 APPROACH_M = 0.12       # the jaws start this far short of the pole, along the rover's forward
 CARRY_Y = 0.18          # carried this far ahead of the rover's centre (its nose is at about 0.15)
 CARRY_X = 0.0
-GRIP_THETA_DEG = 0.0    # roll of the jaws about the approach direction; 90 if they close vertically
+# Roll of the jaws about the approach direction, degrees; try 90 if they close vertically.
+# CARRY_THETA overrides it, to try values without editing the code.
+GRIP_THETA_DEG = float(os.environ.get("CARRY_THETA", 0.0))
+# Extra reach past the pole, metres, to correct the gripper's tool point (CARRY_REACH overrides).
+REACH_BIAS_M = float(os.environ.get("CARRY_REACH", 0.0))
+# The (roll, reach) pairs to try, in order. CARRY_TRIES="0:0.02,90:0.02" overrides.
+GRASP_TRIES = [tuple(float(v) for v in t.split(":")) for t in os.environ["CARRY_TRIES"].split(",")] \
+    if os.environ.get("CARRY_TRIES") else [(GRIP_THETA_DEG, REACH_BIAS_M)]
 
 # Lite6 folded home pose, degrees: the arm sits low over the rover and out of the LIDAR's way.
 STOW_DEG = [0, 0, 90, 0, 90, 0]
@@ -71,10 +79,11 @@ class Carrier:
         self.motion = motion
         self.frame = frame
 
-    async def _move_tool(self, x: float, y: float, z: float, what: str):
+    async def _move_tool(self, x: float, y: float, z: float, what: str, theta: float = None):
         """Plan and move the gripper's tool point to (x, y, z) in the rover frame, jaws pointing
         forward."""
-        pose = Pose(x=x * 1000, y=y * 1000, z=z * 1000, o_x=0, o_y=1, o_z=0, theta=GRIP_THETA_DEG)
+        pose = Pose(x=x * 1000, y=y * 1000, z=z * 1000, o_x=0, o_y=1, o_z=0,
+                    theta=GRIP_THETA_DEG if theta is None else theta)
         ok = await self.motion.move(self.gripper.name,
                                     PoseInFrame(reference_frame=self.frame, pose=pose))
         if not ok:
@@ -83,24 +92,35 @@ class Carrier:
     async def stow(self):
         await self.arm.move_to_joint_positions(JointPositions(values=STOW_DEG))
 
-    async def grab(self, pole_right: float, pole_fwd: float):
-        """Reach the pole at (right, forward) from the rover, close the jaws on it, and lift it
-        to the carry pose. Raises CarryError if the jaws didn't close on the pole."""
+    async def grab(self, locate):
+        """Reach the pole, close the jaws on it, and lift it to the carry pose. `locate` is an
+        async function returning the pole's (right, forward) metres from the rover, called afresh
+        for every attempt, since a missed grasp can nudge the flag. Tries each (roll, reach) in
+        GRASP_TRIES until the jaws hold the pole; raises CarryError if none does."""
+        errors = []
+        for theta, reach in GRASP_TRIES:
+            try:
+                await self._try_grab(await locate(), theta, reach)
+                LOGGER.info(f"grasped the pole with roll {theta} and reach {reach}")
+                return (theta, reach)
+            except CarryError as e:
+                errors.append(f"[roll {theta:.0f}, reach {reach:+.3f}] {e}")
+                await self.gripper.open()
+                await asyncio.sleep(0.5)
+        raise CarryError("no grasp worked: " + " | ".join(errors))
+
+    async def _try_grab(self, pole, theta: float, reach: float):
+        pole_right, pole_fwd = pole
         await self.gripper.open()
-        await self._move_tool(pole_right, pole_fwd - APPROACH_M, GRASP_Z, "in front of the pole")
-        await self._move_tool(pole_right, pole_fwd, GRASP_Z, "the pole")
+        await self._move_tool(pole_right, pole_fwd - APPROACH_M, GRASP_Z, "in front of the pole", theta)
+        await self._move_tool(pole_right, pole_fwd + reach, GRASP_Z, "the pole", theta)
         await self.gripper.grab()
         await asyncio.sleep(GRIP_SETTLE_S)
         held = await self.gripper.is_holding_something()
         if not held.meta.get("firm_grasp"):
-            tool = await self.arm.get_end_position()
-            await self.gripper.open()
-            raise CarryError(
-                f"the jaws closed on nothing: the pole wasn't between them (aimed at right {pole_right:.3f}, "
-                f"fwd {pole_fwd:.3f}, z {GRASP_Z:.2f} m; tool is at x {tool.x:.0f}, y {tool.y:.0f}, z {tool.z:.0f} mm "
-                f"in the arm frame, whose origin is {ARM_MOUNT_MM} in the rover frame; jaws {dict(held.meta)})")
-        await self._move_tool(pole_right, pole_fwd, GRASP_Z + LIFT_M, "lifting the flag")
-        await self._move_tool(CARRY_X, CARRY_Y, GRASP_Z + LIFT_M, "the carry pose")
+            raise CarryError("the jaws closed on nothing")
+        await self._move_tool(pole_right, pole_fwd + reach, GRASP_Z + LIFT_M, "lifting the flag", theta)
+        await self._move_tool(CARRY_X, CARRY_Y + reach, GRASP_Z + LIFT_M, "the carry pose", theta)
 
     async def release(self):
         """Stand the flag on the floor ahead of the rover, let go and fold the arm away."""

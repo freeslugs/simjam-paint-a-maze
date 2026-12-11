@@ -263,11 +263,13 @@ class SimJamTest(Generic, EasyResource):
         knows are free, and stand the flag down there. True if the flag ended up home."""
         t = self.telemetry
         t.message = "picking up the flag"
-        pose = await self._flag_pose()
-        wx, wy = pole_world_xy(pose["position"][:2], pose["orientation_wxyz"])
-        x, y, heading = await rover.pose()
-        right, forward = rover_frame_xy(wx, wy, x, y, heading)
-        await self.carrier.grab(right, forward)
+        async def locate():
+            pose = await self._flag_pose()
+            wx, wy = pole_world_xy(pose["position"][:2], pose["orientation_wxyz"])
+            x, y, heading = await rover.pose()
+            return rover_frame_xy(wx, wy, x, y, heading)
+
+        await self.carrier.grab(locate)
 
         back = maze.return_path(goal, walls, None if self.mode == "known" else t.known_free)
         if back is None:
