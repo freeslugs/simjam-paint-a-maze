@@ -38,6 +38,7 @@ GRIP_THETA_DEG = 0.0    # roll of the jaws about the approach direction; 90 if t
 STOW_DEG = [0, 0, 90, 0, 90, 0]
 
 GRIP_SETTLE_S = 1.0
+ARM_MOUNT_MM = (0, -40, 120)  # where make_config.py frames the arm on the rover (x, y, z)
 
 
 class CarryError(RuntimeError):
@@ -74,7 +75,7 @@ class Carrier:
         """Plan and move the gripper's tool point to (x, y, z) in the rover frame, jaws pointing
         forward."""
         pose = Pose(x=x * 1000, y=y * 1000, z=z * 1000, o_x=0, o_y=1, o_z=0, theta=GRIP_THETA_DEG)
-        ok = await self.motion.move(self.gripper.get_resource_name(self.gripper.name),
+        ok = await self.motion.move(self.gripper.name,
                                     PoseInFrame(reference_frame=self.frame, pose=pose))
         if not ok:
             raise CarryError(f"the arm couldn't plan a move to {what} ({x:.2f}, {y:.2f}, {z:.2f})")
@@ -91,9 +92,13 @@ class Carrier:
         await self.gripper.grab()
         await asyncio.sleep(GRIP_SETTLE_S)
         held = await self.gripper.is_holding_something()
-        if not held.meta.fields["firm_grasp"].bool_value:
+        if not held.meta.get("firm_grasp"):
+            tool = await self.arm.get_end_position()
             await self.gripper.open()
-            raise CarryError("the jaws closed on nothing: the pole wasn't between them")
+            raise CarryError(
+                f"the jaws closed on nothing: the pole wasn't between them (aimed at right {pole_right:.3f}, "
+                f"fwd {pole_fwd:.3f}, z {GRASP_Z:.2f} m; tool is at x {tool.x:.0f}, y {tool.y:.0f}, z {tool.z:.0f} mm "
+                f"in the arm frame, whose origin is {ARM_MOUNT_MM} in the rover frame; jaws {dict(held.meta)})")
         await self._move_tool(pole_right, pole_fwd, GRASP_Z + LIFT_M, "lifting the flag")
         await self._move_tool(CARRY_X, CARRY_Y, GRASP_Z + LIFT_M, "the carry pose")
 
