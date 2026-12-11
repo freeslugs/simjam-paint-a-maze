@@ -22,13 +22,9 @@
         "props": [
           {
             "name": "block_00",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               -3.5,
@@ -44,13 +40,9 @@
           },
           {
             "name": "block_01",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               -3.5,
@@ -66,13 +58,9 @@
           },
           {
             "name": "block_02",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               -3.5,
@@ -88,13 +76,9 @@
           },
           {
             "name": "block_03",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               -3.5,
@@ -110,13 +94,9 @@
           },
           {
             "name": "block_04",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               -3.5,
@@ -132,13 +112,9 @@
           },
           {
             "name": "block_05",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               -3.5,
@@ -154,13 +130,9 @@
           },
           {
             "name": "block_06",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               -3.5,
@@ -176,13 +148,9 @@
           },
           {
             "name": "block_07",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               -3.5,
@@ -198,13 +166,9 @@
           },
           {
             "name": "block_08",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               -3.5,
@@ -220,13 +184,9 @@
           },
           {
             "name": "block_09",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               -2.7,
@@ -242,13 +202,9 @@
           },
           {
             "name": "block_10",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               -2.7,
@@ -264,13 +220,9 @@
           },
           {
             "name": "block_11",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               -2.7,
@@ -286,13 +238,9 @@
           },
           {
             "name": "block_12",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               -2.7,
@@ -308,13 +256,9 @@
           },
           {
             "name": "block_13",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               -2.7,
@@ -330,13 +274,9 @@
           },
           {
             "name": "block_14",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               -2.7,
@@ -352,13 +292,9 @@
           },
           {
             "name": "block_15",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               -2.7,
@@ -374,13 +310,9 @@
           },
           {
             "name": "block_16",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               -2.7,
@@ -396,13 +328,9 @@
           },
           {
             "name": "block_17",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               -2.7,
@@ -418,13 +346,9 @@
           },
           {
             "name": "block_18",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               -1.9,
@@ -440,13 +364,9 @@
           },
           {
             "name": "block_19",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               -1.9,
@@ -462,13 +382,9 @@
           },
           {
             "name": "block_20",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               -1.9,
@@ -484,13 +400,9 @@
           },
           {
             "name": "block_21",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               -1.9,
@@ -506,13 +418,9 @@
           },
           {
             "name": "block_22",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               -1.9,
@@ -528,13 +436,9 @@
           },
           {
             "name": "block_23",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               -1.9,
@@ -550,13 +454,9 @@
           },
           {
             "name": "block_24",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               -1.9,
@@ -572,13 +472,9 @@
           },
           {
             "name": "block_25",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               -1.9,
@@ -594,13 +490,9 @@
           },
           {
             "name": "block_26",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               -1.9,
@@ -616,13 +508,9 @@
           },
           {
             "name": "block_27",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               -1.0999999999999996,
@@ -638,13 +526,9 @@
           },
           {
             "name": "block_28",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               -1.0999999999999996,
@@ -660,13 +544,9 @@
           },
           {
             "name": "block_29",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               -1.0999999999999996,
@@ -682,13 +562,9 @@
           },
           {
             "name": "block_30",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               -1.0999999999999996,
@@ -704,13 +580,9 @@
           },
           {
             "name": "block_31",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               -1.0999999999999996,
@@ -726,13 +598,9 @@
           },
           {
             "name": "block_32",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               -1.0999999999999996,
@@ -748,13 +616,9 @@
           },
           {
             "name": "block_33",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               -1.0999999999999996,
@@ -770,13 +634,9 @@
           },
           {
             "name": "block_34",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               -1.0999999999999996,
@@ -792,13 +652,9 @@
           },
           {
             "name": "block_35",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               -1.0999999999999996,
@@ -814,13 +670,9 @@
           },
           {
             "name": "block_36",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               -0.2999999999999998,
@@ -836,13 +688,9 @@
           },
           {
             "name": "block_37",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               -0.2999999999999998,
@@ -858,13 +706,9 @@
           },
           {
             "name": "block_38",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               -0.2999999999999998,
@@ -880,13 +724,9 @@
           },
           {
             "name": "block_39",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               -0.2999999999999998,
@@ -902,13 +742,9 @@
           },
           {
             "name": "block_40",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               -0.2999999999999998,
@@ -924,13 +760,9 @@
           },
           {
             "name": "block_41",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               -0.2999999999999998,
@@ -946,13 +778,9 @@
           },
           {
             "name": "block_42",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               -0.2999999999999998,
@@ -968,13 +796,9 @@
           },
           {
             "name": "block_43",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               -0.2999999999999998,
@@ -990,13 +814,9 @@
           },
           {
             "name": "block_44",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               -0.2999999999999998,
@@ -1012,13 +832,9 @@
           },
           {
             "name": "block_45",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               0.5,
@@ -1034,13 +850,9 @@
           },
           {
             "name": "block_46",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               0.5,
@@ -1056,13 +868,9 @@
           },
           {
             "name": "block_47",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               0.5,
@@ -1078,13 +886,9 @@
           },
           {
             "name": "block_48",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               0.5,
@@ -1100,13 +904,9 @@
           },
           {
             "name": "block_49",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               0.5,
@@ -1122,13 +922,9 @@
           },
           {
             "name": "block_50",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               0.5,
@@ -1144,13 +940,9 @@
           },
           {
             "name": "block_51",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               0.5,
@@ -1166,13 +958,9 @@
           },
           {
             "name": "block_52",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               0.5,
@@ -1188,13 +976,9 @@
           },
           {
             "name": "block_53",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               0.5,
@@ -1210,13 +994,9 @@
           },
           {
             "name": "block_54",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               1.3000000000000007,
@@ -1232,13 +1012,9 @@
           },
           {
             "name": "block_55",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               1.3000000000000007,
@@ -1254,13 +1030,9 @@
           },
           {
             "name": "block_56",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               1.3000000000000007,
@@ -1276,13 +1048,9 @@
           },
           {
             "name": "block_57",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               1.3000000000000007,
@@ -1298,13 +1066,9 @@
           },
           {
             "name": "block_58",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               1.3000000000000007,
@@ -1320,13 +1084,9 @@
           },
           {
             "name": "block_59",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               1.3000000000000007,
@@ -1342,13 +1102,9 @@
           },
           {
             "name": "block_60",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               1.3000000000000007,
@@ -1364,13 +1120,9 @@
           },
           {
             "name": "block_61",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               1.3000000000000007,
@@ -1386,13 +1138,9 @@
           },
           {
             "name": "block_62",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               1.3000000000000007,
@@ -1408,13 +1156,9 @@
           },
           {
             "name": "block_63",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               2.1000000000000005,
@@ -1430,13 +1174,9 @@
           },
           {
             "name": "block_64",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               2.1000000000000005,
@@ -1452,13 +1192,9 @@
           },
           {
             "name": "block_65",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               2.1000000000000005,
@@ -1474,13 +1210,9 @@
           },
           {
             "name": "block_66",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               2.1000000000000005,
@@ -1496,13 +1228,9 @@
           },
           {
             "name": "block_67",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               2.1000000000000005,
@@ -1518,13 +1246,9 @@
           },
           {
             "name": "block_68",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               2.1000000000000005,
@@ -1540,13 +1264,9 @@
           },
           {
             "name": "block_69",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               2.1000000000000005,
@@ -1562,13 +1282,9 @@
           },
           {
             "name": "block_70",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               2.1000000000000005,
@@ -1584,13 +1300,9 @@
           },
           {
             "name": "block_71",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               16.4,
               2.1000000000000005,
@@ -1606,13 +1318,9 @@
           },
           {
             "name": "block_72",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               10.0,
               2.9000000000000004,
@@ -1628,13 +1336,9 @@
           },
           {
             "name": "block_73",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               10.8,
               2.9000000000000004,
@@ -1650,13 +1354,9 @@
           },
           {
             "name": "block_74",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_2.stl",
+            "threshold": 0.1,
             "position": [
               11.6,
               2.9000000000000004,
@@ -1672,13 +1372,9 @@
           },
           {
             "name": "block_75",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_3.stl",
+            "threshold": 0.1,
             "position": [
               12.4,
               2.9000000000000004,
@@ -1694,13 +1390,9 @@
           },
           {
             "name": "block_76",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_4.stl",
+            "threshold": 0.1,
             "position": [
               13.2,
               2.9000000000000004,
@@ -1716,13 +1408,9 @@
           },
           {
             "name": "block_77",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_5.stl",
+            "threshold": 0.1,
             "position": [
               14.0,
               2.9000000000000004,
@@ -1738,13 +1426,9 @@
           },
           {
             "name": "block_78",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_0.stl",
+            "threshold": 0.1,
             "position": [
               14.8,
               2.9000000000000004,
@@ -1760,13 +1444,9 @@
           },
           {
             "name": "block_79",
-            "type": "cube",
-            "size": 0.5,
-            "scale": [
-              1,
-              1,
-              0.6
-            ],
+            "type": "mesh",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/rock_1.stl",
+            "threshold": 0.1,
             "position": [
               15.600000000000001,
               2.9000000000000004,
