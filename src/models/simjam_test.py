@@ -330,8 +330,12 @@ class SimJamTest(Generic, EasyResource):
         t.message = "carrying the flag home"
         t.path = back
         for heading_deg, n in segments(back):
-            if not await rover.drive(heading_deg, n, reverse=True):
+            if not await rover.drive(heading_deg, n):
                 return False
+        # Face back the way it came, so the flag goes down on a cell known to be free.
+        last_step = (back[-1][0] - back[-2][0], back[-1][1] - back[-2][1])
+        came_from = next(h for h, s in maze.STEP.items() if s == (-last_step[0], -last_step[1]))
+        await rover.face(came_from)
         t.message = "planting the flag"
         await self.carrier.plant()
         await asyncio.sleep(0.5)

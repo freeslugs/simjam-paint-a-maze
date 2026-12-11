@@ -44,6 +44,10 @@ CARRY_X = 0.0
 GRASP_TOOL = (0.0, 0.30, 0.30)
 JAW_POLE = (0.0, -0.01)
 JAW_RETRIES = ((0.0, 0.0), (0.004, 0.0), (-0.004, 0.0), (0.0, 0.006), (0.0, -0.006))
+# Carried high and close: the flag's base hangs about 0.29 m below the jaws, the rocks are 0.3 m
+# tall and the corridors 0.5 m wide, so held low it hits a rock when the rover turns a corner.
+# Up here its base clears the rocks. Tried in order until the arm can reach one.
+CARRY_HIGH = ((0.0, 0.14, 0.66), (0.0, 0.14, 0.63), (0.0, 0.16, 0.60))
 GRIP_THETA_DEG = 0.0    # roll of the jaws about the approach direction; 90 if they close vertically
 
 # Lite6 folded home pose, degrees: the arm sits low over the rover and out of the LIDAR's way.
@@ -142,12 +146,23 @@ class Carrier:
         return bool(held.meta.get("firm_grasp"))
 
     async def lift(self):
+        """Lift the flag off the floor, then up above rock height and in close to the rover."""
         x, y, z = GRASP_TOOL
         await self._move_tool(x, y, z + LIFT_M, "lifting the flag")
+        last = None
+        for cx, cy, cz in CARRY_HIGH:
+            try:
+                await self._move_tool(cx, cy, cz, "carrying the flag above the rocks")
+                return
+            except Exception as e:
+                last = e
+                LOGGER.warning(f"couldn't carry the flag at {cz} m: {e}")
+        raise CarryError(f"couldn't lift the flag above the rocks: {last}")
 
     async def plant(self):
         """Lower the flag to the floor, let go, back the open jaws off the pole and fold the arm."""
         x, y, z = GRASP_TOOL
+        await self._move_tool(x, y, z + LIFT_M, "lowering the flag")
         await self._move_tool(x, y, z, "putting the flag down")
         await self.gripper.open()
         await asyncio.sleep(GRIP_SETTLE_S)
