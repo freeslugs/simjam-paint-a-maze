@@ -1724,12 +1724,12 @@
           {
             "name": "goal_flag",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal_base.stl",
             "threshold": 0.1,
             "position": [
               8.0,
               1.5,
-              0.001
+              0.006
             ],
             "mass": 3.0,
             "color": [
