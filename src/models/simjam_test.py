@@ -31,9 +31,11 @@ from pathlib import Path
 from typing import ClassVar, Mapping, Optional, Sequence, Tuple
 
 from typing_extensions import Self
+from viam.components.arm import Arm
 from viam.components.base import Base
 from viam.components.camera import Camera
 from viam.components.generic import Generic as GenericComponent
+from viam.components.gripper import Gripper
 from viam.components.movement_sensor import MovementSensor
 from viam.logging import getLogger
 from viam.proto.app.robot import ComponentConfig
@@ -42,13 +44,18 @@ from viam.resource.base import ResourceBase
 from viam.resource.easy_resource import EasyResource
 from viam.resource.types import Model, ModelFamily
 from viam.services.generic import Generic
+from viam.services.motion import Motion
 from viam.utils import ValueTypes, struct_to_dict
 
 from models import maze
-from models.rover import Rover, Telemetry, solve_explore, solve_known
+from models.carry import Carrier, CarryError, pole_world_xy, rover_frame_xy
+from models.rover import Rover, Telemetry, segments, solve_explore, solve_known
 from models.web import WebServer
 
 LOGGER = getLogger(__name__)
+
+CARRIER_MIN_RANGE_M = 0.2  # LIDAR returns closer than this are the arm, not a wall (a wall is 0.25 m away)
+HOME_RADIUS_M = 0.45  # the flag counts as home within this of the start cell's centre
 
 
 class SimJamTest(Generic, EasyResource):
@@ -73,8 +80,11 @@ class SimJamTest(Generic, EasyResource):
     @classmethod
     def validate_config(cls, config: ComponentConfig) -> Tuple[Sequence[str], Sequence[str]]:
         a = struct_to_dict(config.attributes)
-        return [str(a.get(k, d)) for k, d in
-                (("world", "sim-world"), ("base", "rover"), ("lidar", "lidar"), ("odometry", "odometry"))], []
+        deps = [str(a.get(k, d)) for k, d in
+                (("world", "sim-world"), ("base", "rover"), ("lidar", "lidar"), ("odometry", "odometry"))]
+        if a.get("gripper"):  # optional: carry the flag home. Needs the arm and the motion service too.
+            deps += [str(a["gripper"]), str(a.get("arm", "arm")), str(a.get("motion", "builtin"))]
+        return deps, []
 
     def reconfigure(self, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> None:
         a = struct_to_dict(config.attributes)
@@ -82,6 +92,13 @@ class SimJamTest(Generic, EasyResource):
         self.base = dependencies[Base.get_resource_name(str(a.get("base", "rover")))]
         self.lidar = dependencies[Camera.get_resource_name(str(a.get("lidar", "lidar")))]
         self.odometry = dependencies[MovementSensor.get_resource_name(str(a.get("odometry", "odometry")))]
+        self.carrier = None
+        if a.get("gripper"):
+            self.carrier = Carrier(
+                dependencies[Arm.get_resource_name(str(a.get("arm", "arm")))],
+                dependencies[Gripper.get_resource_name(str(a["gripper"]))],
+                dependencies[Motion.get_resource_name(str(a.get("motion", "builtin")))],
+                frame=str(a.get("base", "rover")))
         self.block_prefix = str(a.get("block_prefix", "block_"))
         self.pool = int(a.get("block_pool", maze.GRID * maze.GRID - 1))
         self.time_limit_s = float(a.get("time_limit_s", 180))
@@ -148,6 +165,12 @@ class SimJamTest(Generic, EasyResource):
         await self.world.do_command({"command": "reset"})
         await self._place_walls()
         self.telemetry = Telemetry(trail=[maze.START])
+        if self.carrier is not None:
+            try:
+                await self.carrier.gripper.open()
+                await self.carrier.stow()
+            except Exception as e:
+                LOGGER.warning(f"couldn't fold the arm after a reset: {e}")
 
     async def reset(self) -> dict:
         async with self.lock:
@@ -177,21 +200,36 @@ class SimJamTest(Generic, EasyResource):
                     "metrics": {"mode": self.mode, "walls": len(walls)}}
         rover = Rover(self.base, self.lidar, self.odometry, self.telemetry)
         rover.goal = goal
+        carrying = self.carrier is not None and self.has_flag
+        if carrying:
+            rover.min_range_m = CARRIER_MIN_RANGE_M  # the folded arm is in the LIDAR's view
         start = time.monotonic()
         if self.mode == "known":
             reached = await solve_known(rover, walls, goal)
         else:
             rover.ignore_xy = [(*maze.cell_center(goal), maze.FLAG_BASE_R_M + 0.05)]
             reached = await solve_explore(rover, goal, start + self.time_limit_s, lambda: self.stop_requested)
-        elapsed = time.monotonic() - start
         t = self.telemetry
-        best = len(optimal) - 1
+        brought_home = False
+        flag_home_m = None
+        if carrying and reached:
+            try:
+                brought_home = await self._fetch_flag(rover, walls, goal)
+            except CarryError as e:
+                t.message = str(e)
+            flag_home_m = await self._flag_home_dist_m()
+        elapsed = time.monotonic() - start
+        best = (len(optimal) - 1) * (2 if carrying else 1)
         flag_tilt = await self._flag_tilt_deg()
         flag_ok = flag_tilt is None or flag_tilt < 15
         if reached and not flag_ok:
             t.message = f"knocked the flag over ({flag_tilt:.0f} degrees)"
-        passed = bool(reached and flag_ok and t.wall_hits == 0 and elapsed <= self.time_limit_s)
-        if passed:
+        task_done = brought_home if carrying else bool(reached)
+        passed = bool(task_done and flag_ok and t.wall_hits == 0 and elapsed <= self.time_limit_s)
+        if passed and carrying:
+            summary = (f"PASS: fetched the flag and brought it home in {elapsed:.1f} s, {t.cells_driven} cells "
+                       f"driven (shortest round trip {best}), no wall hits [{self.mode}]")
+        elif passed:
             summary = (f"PASS: reached the goal in {elapsed:.1f} s, {t.cells_driven} cells driven "
                        f"(shortest route {best}), no wall hits [{self.mode}]")
         else:
@@ -199,11 +237,54 @@ class SimJamTest(Generic, EasyResource):
             summary = f"FAIL: {why} after {elapsed:.1f} s, {t.cells_driven} cells driven [{self.mode}]"
         return {"passed": passed, "summary": summary,
                 "metrics": {"mode": self.mode, "reached_goal": bool(reached), "solve_time_s": round(elapsed, 2),
+                            "carry_flag": carrying, "flag_brought_home": brought_home,
+                            "flag_home_dist_m": None if flag_home_m is None else round(flag_home_m, 2),
                             "cells_driven": t.cells_driven, "shortest_route_cells": best,
                             "route_efficiency": round(best / t.cells_driven, 3) if t.cells_driven else None,
                             "wall_hits": t.wall_hits, "lidar_scans": t.scans, "walls": len(walls),
                             "flag_tilt_deg": None if flag_tilt is None else round(flag_tilt, 1),
                             "time_limit_s": self.time_limit_s}}
+
+    async def _flag_pose(self):
+        r = await self.world.do_command({"command": "get_prop_pose", "prop": "goal_flag"})
+        return r["pose"]
+
+    async def _flag_home_dist_m(self) -> Optional[float]:
+        """How far the flag stands from the middle of the start cell, in metres."""
+        try:
+            pose = await self._flag_pose()
+        except Exception:
+            return None
+        sx, sy = maze.cell_center(maze.START)
+        return math.hypot(pose["position"][0] - sx, pose["position"][1] - sy)
+
+    async def _fetch_flag(self, rover: Rover, walls, goal) -> bool:
+        """The rover is in front of the flag: pick it up, drive back to the start cell by cells it
+        knows are free, and stand the flag down there. True if the flag ended up home."""
+        t = self.telemetry
+        t.message = "picking up the flag"
+        pose = await self._flag_pose()
+        wx, wy = pole_world_xy(pose["position"][:2], pose["orientation_wxyz"])
+        x, y, heading = await rover.pose()
+        right, forward = rover_frame_xy(wx, wy, x, y, heading)
+        await self.carrier.grab(right, forward)
+
+        back = maze.return_path(goal, walls, None if self.mode == "known" else t.known_free)
+        if back is None:
+            raise CarryError("no known-free way back to the start")
+        t.message = "carrying the flag home"
+        t.path = back
+        for heading_deg, n in segments(back):
+            if not await rover.drive(heading_deg, n):
+                return False
+        # Face back along the way in, so the flag goes down on a cell known to be free.
+        last_step = (back[-1][0] - back[-2][0], back[-1][1] - back[-2][1])
+        came_from = next(h for h, s in maze.STEP.items() if s == (-last_step[0], -last_step[1]))
+        await rover.face(came_from)
+        t.message = "putting the flag down"
+        await self.carrier.release()
+        t.message = ""
+        return (await self._flag_home_dist_m() or 99.0) <= HOME_RADIUS_M
 
     async def _flag_tilt_deg(self) -> Optional[float]:
         """How far the flag leans from upright, in degrees; None if the scene has no flag."""
