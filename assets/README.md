@@ -2,6 +2,7 @@
 
 | File | What | Source | License |
 |---|---|---|---|
+| `flag_goal_base.stl` | The same flag on a 0.2 m weighted disc, pole 5 cm off-centre, so it stands on its own (current) | as below | CC0 1.0 |
 | `flag_goal.stl` | The goal flag: a flagpole with a flag, scaled to 0.8 m and decimated to 3,000 triangles | "Flag pole with generic flag" by Innerscene, https://www.innerscene.com/tools/library/3d-parts/flag-pole-with-generic-flag-030eb8a0 | CC0 1.0 (public domain) |
 
 The scene loads it from this repo's raw GitHub URL, so nothing needs installing. To rebuild it from

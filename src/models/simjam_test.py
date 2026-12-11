@@ -23,6 +23,7 @@ DoCommands (the three Sim Jam ones first):
 
 import asyncio
 import json
+import math
 import os
 import time
 from pathlib import Path
@@ -64,9 +65,8 @@ class SimJamTest(Generic, EasyResource):
         resource.last_result = None
         resource.maze = None
         resource.mode = "explore"
-        resource.flag_pose = None
+        resource.has_flag = True
         resource.reconfigure(config, dependencies)
-        resource.pin_task = asyncio.ensure_future(resource._pin_flag())
         return resource
 
     @classmethod
@@ -95,24 +95,7 @@ class SimJamTest(Generic, EasyResource):
         elif self.web.port != self.web_port:
             asyncio.ensure_future(self.web.restart(self.web_port))
 
-    async def _pin_flag(self):
-        """The flag mesh is top-heavy on a narrow foot and topples within a second. Set it back
-        upright (which also zeroes its velocity) ten times a second so it stays standing."""
-        while True:
-            await asyncio.sleep(0.1)
-            if self.flag_pose is None:
-                continue
-            try:
-                await self.world.do_command({"command": "set_prop_pose", "prop": "goal_flag",
-                                             "position": self.flag_pose[0], "orientation_wxyz": self.flag_pose[1]})
-            except Exception as e:
-                if "unknown prop" in str(e):
-                    self.flag_pose = None  # this scene has no flag
-                await asyncio.sleep(1)
-
     async def close(self):
-        if getattr(self, "pin_task", None):
-            self.pin_task.cancel()
         if self.web is not None:
             await self.web.stop()
 
@@ -145,20 +128,18 @@ class SimJamTest(Generic, EasyResource):
             x, y = maze.cell_center(cell)
             await self.world.do_command({"command": "set_prop_pose", "prop": self._block(i),
                                          "position": [x, y, z], "orientation_wxyz": [1, 0, 0, 0]})
-        # The goal marker, if the scene has one (older configs don't).
+        # The goal marker, if the scene has one (older configs don't): a pad, and the flag on its
+        # weighted disc in the middle of the cell.
         gx, gy = maze.cell_center(goal)
-        px, py = maze.pole_xy(goal)
-        # The flag flies to the mesh's +x; turned 180 degrees it flies back over the goal cell.
-        for prop, pos, quat in (("goal_pad", [gx, gy, 0.0025], [1, 0, 0, 0]),
-                                ("goal_flag", [px, py, 0.001], [0, 0, 0, 1])):
-            if prop == "goal_flag":
-                self.flag_pose = (pos, quat)
+        for prop, pos in (("goal_pad", [gx, gy, 0.0025]), ("goal_flag", [gx, gy, 0.006])):
             try:
                 await self.world.do_command({"command": "set_prop_pose", "prop": prop, "position": pos,
-                                             "orientation_wxyz": quat})
+                                             "orientation_wxyz": [1, 0, 0, 0]})
             except Exception as e:
                 if "unknown prop" not in str(e):
                     raise
+                if prop == "goal_flag":
+                    self.has_flag = False
 
     async def _reset(self):
         # The world's reset sends the rover back to its spawn (the centre cell, facing north)
@@ -194,16 +175,21 @@ class SimJamTest(Generic, EasyResource):
             return {"passed": False, "summary": "FAIL: this maze has no route from the start to the goal",
                     "metrics": {"mode": self.mode, "walls": len(walls)}}
         rover = Rover(self.base, self.lidar, self.odometry, self.telemetry)
+        rover.goal = goal
         start = time.monotonic()
         if self.mode == "known":
             reached = await solve_known(rover, walls, goal)
         else:
-            rover.ignore_xy = [maze.pole_xy(goal)]
+            rover.ignore_xy = [(*maze.cell_center(goal), maze.FLAG_BASE_R_M + 0.05)]
             reached = await solve_explore(rover, goal, start + self.time_limit_s, lambda: self.stop_requested)
         elapsed = time.monotonic() - start
         t = self.telemetry
         best = len(optimal) - 1
-        passed = bool(reached and t.wall_hits == 0 and elapsed <= self.time_limit_s)
+        flag_tilt = await self._flag_tilt_deg()
+        flag_ok = flag_tilt is None or flag_tilt < 15
+        if reached and not flag_ok:
+            t.message = f"knocked the flag over ({flag_tilt:.0f} degrees)"
+        passed = bool(reached and flag_ok and t.wall_hits == 0 and elapsed <= self.time_limit_s)
         if passed:
             summary = (f"PASS: reached the goal in {elapsed:.1f} s, {t.cells_driven} cells driven "
                        f"(shortest route {best}), no wall hits [{self.mode}]")
@@ -215,7 +201,20 @@ class SimJamTest(Generic, EasyResource):
                             "cells_driven": t.cells_driven, "shortest_route_cells": best,
                             "route_efficiency": round(best / t.cells_driven, 3) if t.cells_driven else None,
                             "wall_hits": t.wall_hits, "lidar_scans": t.scans, "walls": len(walls),
+                            "flag_tilt_deg": None if flag_tilt is None else round(flag_tilt, 1),
                             "time_limit_s": self.time_limit_s}}
+
+    async def _flag_tilt_deg(self) -> Optional[float]:
+        """How far the flag leans from upright, in degrees; None if the scene has no flag."""
+        if not self.has_flag:
+            return None
+        try:
+            r = await self.world.do_command({"command": "get_prop_pose", "prop": "goal_flag"})
+        except Exception:
+            return None
+        w, x, y, z = r["pose"]["orientation_wxyz"]
+        up = max(-1.0, min(1.0, 1 - 2 * (x * x + y * y)))  # the flag's z-axis, world z component
+        return math.degrees(math.acos(up))
 
     async def run(self) -> dict:
         start = time.monotonic()

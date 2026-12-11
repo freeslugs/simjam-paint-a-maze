@@ -135,7 +135,7 @@ All attributes are optional. The defaults match `machine-configs/mujoco.json`.
 
 | Asset | Source | License |
 | --- | --- | --- |
-| `assets/flag_goal.stl`, the goal flag | "Flag pole with generic flag" by [Innerscene](https://www.innerscene.com/tools/library/3d-parts/flag-pole-with-generic-flag-030eb8a0), scaled to 0.8 m and decimated | CC0 1.0 |
+| `assets/flag_goal_base.stl`, the goal flag on its base | "Flag pole with generic flag" by [Innerscene](https://www.innerscene.com/tools/library/3d-parts/flag-pole-with-generic-flag-030eb8a0), scaled to 0.8 m and decimated | CC0 1.0 |
 | Viam Rover, floor texture | Bundled with `viam-labs:mujoco-sim` | See that module |
 
 The scene loads the flag from this repo's raw GitHub URL. Everything else is generated.

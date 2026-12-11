@@ -52,7 +52,8 @@ class Rover:
         self.lidar = lidar
         self.odometry = odometry
         self.t = telemetry
-        self.ignore_xy: List[Tuple[float, float]] = []  # things the scan should not call walls (the goal pole)
+        self.goal: Optional[Cell] = None
+        self.ignore_xy: List[Tuple[float, float, float]] = []  # (x, y, radius): not walls (the goal flag)
 
     # ------------------------------------------------------------ where it is
 
@@ -88,8 +89,11 @@ class Rover:
         await self.face(math.degrees(math.atan2(ty - y, tx - x)))
         self.t.heading = heading
         x, y, _ = await self.pose()
+        dist = math.hypot(tx - x, ty - y)
+        if target == self.goal:
+            dist = max(0.0, dist - maze.STOP_SHORT_M)  # pull up in front of the flag, don't hit it
         try:
-            await self.base.move_straight(int(math.hypot(tx - x, ty - y) * 1000), SPEED_MM_S)
+            await self.base.move_straight(int(dist * 1000), SPEED_MM_S)
         except Exception as e:
             if "stall" not in str(e).lower():
                 raise
@@ -120,8 +124,8 @@ class Rover:
             if rng < 1e-6:
                 continue
             ux, uy = (wx - ox) / rng, (wy - oy) / rng
-            if any(math.hypot(wx - ix, wy - iy) < 0.08 for ix, iy in self.ignore_xy):
-                continue  # the goal pole: not a wall, and the cells past it are unknown
+            if any(math.hypot(wx - ix, wy - iy) < ir for ix, iy, ir in self.ignore_xy):
+                continue  # the goal flag: not a wall, and the cells past it are unknown
             hit = _hit_cell(wx, wy, ox, oy)
             if hit is not None:
                 walls.add(hit)
