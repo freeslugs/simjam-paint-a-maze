@@ -5,6 +5,11 @@ find the flag with its LIDAR. The rover starts knowing only where the flag is: i
 map of the cells it has seen, plans with A*, drives, and re-plans as it discovers rocks. A passing
 run reaches the flag within 180 s without touching a rock or knocking the flag over.
 
+With the arm option on, the rover goes further: its Lite6 arm picks up the flag, carries it home
+above the rocks, and plants it at the landing site. Here it is on a random field (played at 2x):
+
+https://github.com/user-attachments/assets/4a0b537d-b4f8-42e9-94cf-6e2ae345096b
+
 - Simulator: MuJoCo on a laptop (`viam-labs:mujoco-sim`)
 - Module: `hackathons:paint-a-maze` ([registry](https://app.viam.com/module/hackathons/paint-a-maze))
 - Team: Project Integer Overflow NaaN (Gilad and Rienzi)
