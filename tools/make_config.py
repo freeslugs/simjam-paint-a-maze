@@ -8,6 +8,7 @@ the centre cell facing +y. Each wall block is a prop parked off the field until 
 """
 import argparse
 import json
+import os
 from pathlib import Path
 
 import sys
@@ -15,7 +16,8 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.par
 from models.maze import CELL_M as CELL, GRID, WALL_H_M as WALL_H  # noqa: E402
 PARK_X = 10.0  # where unused blocks wait, off the field
 # CC0 flagpole on a weighted 0.2 m disc (assets/README.md), 0.85 m tall, disc centre at the origin.
-ASSETS = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/"
+# ASSETS_REF=<branch> loads the assets from that branch instead of main, to try new ones before they merge.
+ASSETS = f"https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/{os.environ.get('ASSETS_REF', 'main')}/assets/"
 FLAG_URL = ASSETS + "flag_goal_base.stl"
 # Mars: CC0 ambientCG textures tinted rust (assets/README.md). Cameras show the images; the
 # 3D SCENE viewer shows each part's colour, so the colours match the textures.
@@ -29,6 +31,8 @@ p.add_argument("--gripper", action="store_true",
 p.add_argument("--module", default="local", choices=["local", "registry"])
 p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "machine-configs" / "mujoco.json"))
 args = p.parse_args()
+if args.gripper:
+    FLAG_URL = ASSETS + "flag_goal_grip.stl"  # same flag, pole thick enough for the gripper (tools/make_flag_grip.py)
 
 half = GRID * CELL / 2
 props = []

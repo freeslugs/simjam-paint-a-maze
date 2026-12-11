@@ -1463,7 +1463,7 @@
           {
             "name": "goal_flag",
             "type": "mesh",
-            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal_base.stl",
+            "mesh": "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal_grip.stl",
             "threshold": 0.1,
             "position": [
               8.0,
