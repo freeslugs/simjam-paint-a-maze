@@ -48,6 +48,18 @@ DoCommand on `simjam-test`, listed at the top of `src/models/simjam_test.py`.
   `run`, `reset`, `set_maze`, `random_maze` and `default_maze` return `{"started": ...}` at once; poll `/api/state` to follow them.
 - Grid cells are `[col,row]`. Row 0 is the top of the page, which is north (+y) in the sim. A cell is 0.5 m.
 
+## Don't overwrite each other
+
+- **`simjam-gilad` is the judged machine.** It runs the published module (`machine-configs/mujoco.json`).
+  Never point `push_local.sh` or `set_config.py` at its part ID, and don't run a second viam-server
+  with its credentials.
+- **Everyone else gets their own machine** (e.g. `simjam-rienzi`) in the same location, set up as
+  below. It's a full copy of the scene and robot, running your local code.
+- **Work on a branch** (e.g. `rienzi/gripper`) and open a pull request. Only `main` gets released,
+  and only when the change passes `reset` and `run` on a dev machine.
+- New module versions (`viam module build start`) are made from `main` only; `simjam-gilad`
+  picks them up automatically.
+
 ## Run it on your own machine
 
 1. Install viam-server (`brew trust viamrobotics/brews && brew install viam-server`) and the
