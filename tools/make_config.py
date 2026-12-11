@@ -15,7 +15,12 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.par
 from models.maze import CELL_M as CELL, GRID, WALL_H_M as WALL_H  # noqa: E402
 PARK_X = 10.0  # where unused blocks wait, off the field
 # CC0 flagpole on a weighted 0.2 m disc (assets/README.md), 0.85 m tall, disc centre at the origin.
-FLAG_URL = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/flag_goal_base.stl"
+ASSETS = "https://raw.githubusercontent.com/freeslugs/simjam-paint-a-maze/main/assets/"
+FLAG_URL = ASSETS + "flag_goal_base.stl"
+# Mars: CC0 ambientCG textures tinted rust (assets/README.md). Cameras show the images; the
+# 3D SCENE viewer shows each part's colour, so the colours match the textures.
+SAND_URL, ROCK_URL = ASSETS + "mars_sand.jpg", ASSETS + "mars_rock.jpg"
+ROCK = [0.55, 0.24, 0.13]
 
 p = argparse.ArgumentParser()
 p.add_argument("--pool", type=int, default=GRID * GRID - 1)
@@ -29,15 +34,15 @@ half = GRID * CELL / 2
 props = []
 for i in range(args.pool):
     props.append({
-        "name": f"block_{i:02d}", "type": "cube", "size": CELL, "scale": [1, 1, WALL_H / CELL],
+        # Six rock shapes (tools/make_rocks.py): each fills its cell up to the LIDAR's height,
+        # with a lumpy top. Origin 0.15 m above the base, where the module places walls.
+        "name": f"block_{i:02d}", "type": "mesh", "mesh": ASSETS + f"rock_{i % 6}.stl", "threshold": 0.1,
         "position": [PARK_X + (i % 9) * 0.8, (i // 9) * 0.8 - 3.5, WALL_H / 2],
-        "mass": 500.0, "color": [0.25, 0.35, 0.8],
+        "mass": 500.0, "color": ROCK, "texture": ROCK_URL,
     })
-# The goal marker: a flat green pad on the goal cell and the flag standing in its middle.
+# The goal marker: the flag standing in the middle of the goal cell.
 # Parked off the field until a maze places them.
 props += [
-    {"name": "goal_pad", "type": "cube", "size": CELL, "scale": [0.9, 0.9, 0.01],
-     "position": [PARK_X - 2, 0, 0.0025], "mass": 5.0, "color": [0.15, 0.75, 0.3]},
     {"name": "goal_flag", "type": "mesh", "mesh": FLAG_URL, "threshold": 0.1,
      "position": [PARK_X - 2, 1.5, 0.006], "mass": 3.0, "color": [0.9, 0.15, 0.15]},
 ]
@@ -47,14 +52,14 @@ def wall(name, x, y, sx, sy):
     return {"name": name, "api": "rdk:component:generic", "model": "viam-labs:mujoco-sim:obstacle",
             "frame": {"parent": "world", "translation": {"x": x * 1000, "y": y * 1000, "z": WALL_H * 500},
                       "geometry": {"type": "box", "x": sx * 1000, "y": sy * 1000, "z": WALL_H * 1000}},
-            "attributes": {"world": "sim-world", "color": [0.6, 0.6, 0.65]}}
+            "attributes": {"world": "sim-world", "color": [0.4, 0.17, 0.09], "texture": ROCK_URL}}
 
 
 t = 0.05
 components = [
     {"name": "sim-world", "api": "rdk:component:generic", "model": "viam-labs:mujoco-sim:world",
-     "attributes": {"props": props, "floor_texture": "textures/concrete.png", "floor_texture_size": CELL,
-                    "lighting": {"skybox": [[0.55, 0.7, 0.85], [0.25, 0.25, 0.3]]}}},
+     "attributes": {"props": props, "floor_texture": SAND_URL, "floor_texture_size": 1.5,
+                    "lighting": {"skybox": [[0.85, 0.62, 0.45], [0.5, 0.27, 0.17]]}}},
     wall("wall-n", 0, half + t / 2, 2 * half + 2 * t, t),
     wall("wall-s", 0, -half - t / 2, 2 * half + 2 * t, t),
     wall("wall-e", half + t / 2, 0, t, 2 * half),
